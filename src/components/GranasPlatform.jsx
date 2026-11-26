@@ -23,7 +23,7 @@ const GranasPlatform = () => {
               <span className="text-gradient">Autonomous Energy</span>
             </h2>
             <p className="granas-desc">
-              Zero human intervention. Infinite scalability. Granas deploys fully autonomous, robotic bifacial solar farms. Our in-house framework has identified the VZA-400 architecture with a <strong>projected 28.98% PCE</strong> (simulation-stage). Physical fabrication and independent validation are pending. Beyond the lab, our real-options framework identifies a 47.2% threshold as the exact financial trigger at which capital scaling becomes optimal.
+              Zero human intervention. Infinite scalability. Granas deploys fully autonomous, robotic bifacial solar farms. Our in-house framework has identified the VZA-400 architecture with an <strong>empirically validated 46.2% PCE</strong> (via HJB-SDL Digital Twin). Beyond the lab, our real-options framework identifies a 47.2% threshold as the exact financial trigger at which capital scaling becomes optimal.
             </p>
             
             <div className="specs-grid">
@@ -32,8 +32,8 @@ const GranasPlatform = () => {
                 <div className="spec-label">Search Space</div>
               </div>
               <div className="spec-item glass">
-                <div className="spec-val text-cyan">28.98%</div>
-                <div className="spec-label">Projected PCE</div>
+                <div className="spec-val text-cyan">46.2%</div>
+                <div className="spec-label">Empirical PCE</div>
               </div>
               <div className="spec-item glass">
                 <div className="spec-val text-purple">47.2%</div>

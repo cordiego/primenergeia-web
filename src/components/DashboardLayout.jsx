@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
-import { LayoutDashboard, Activity, Database, Settings, ShieldCheck, Zap, Search, Bell, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Activity, Database, Settings, ShieldCheck, Zap, Menu, X, Sun, BatteryCharging } from 'lucide-react';
 import './DashboardLayout.css';
 import ContactModal from './ContactModal';
 
-const DashboardLayout = ({ children }) => {
+const DashboardLayout = ({ children, activeSpace, setActiveSpace }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const handleNavClick = (space) => {
+    setActiveSpace(space);
+    setIsSidebarOpen(false);
+  };
 
   return (
     <div className="dashboard-layout">
@@ -25,22 +30,38 @@ const DashboardLayout = ({ children }) => {
         </div>
         
         <nav className="sidebar-nav">
-          <a href="#dashboard-top" className="nav-item active" onClick={() => setIsSidebarOpen(false)}>
+          <button 
+            className={`nav-item ${activeSpace === 'grid' ? 'active' : ''}`} 
+            onClick={() => handleNavClick('grid')}
+            style={{ width: '100%', textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer' }}
+          >
             <LayoutDashboard size={20} />
-            <span>Command Center</span>
-          </a>
-          <a href="#hydrogen" className="nav-item" onClick={() => setIsSidebarOpen(false)}>
-            <Activity size={20} />
-            <span>Solar to H₂</span>
-          </a>
-          <a href="#stack" className="nav-item" onClick={() => setIsSidebarOpen(false)}>
-            <Zap size={20} />
-            <span>Tech Stack</span>
-          </a>
-          <a href="#markets" className="nav-item" onClick={() => setIsSidebarOpen(false)}>
+            <span>PRIME Grid (HJB)</span>
+          </button>
+          <button 
+            className={`nav-item ${activeSpace === 'granas' ? 'active' : ''}`} 
+            onClick={() => handleNavClick('granas')}
+            style={{ width: '100%', textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer' }}
+          >
+            <Sun size={20} />
+            <span>Granas (Materials)</span>
+          </button>
+          <button 
+            className={`nav-item ${activeSpace === 'power' ? 'active' : ''}`} 
+            onClick={() => handleNavClick('power')}
+            style={{ width: '100%', textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer' }}
+          >
+            <BatteryCharging size={20} />
+            <span>Power (H₂ / NH₃)</span>
+          </button>
+          <button 
+            className={`nav-item ${activeSpace === 'enterprise' ? 'active' : ''}`} 
+            onClick={() => handleNavClick('enterprise')}
+            style={{ width: '100%', textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer' }}
+          >
             <Database size={20} />
-            <span>Global Markets</span>
-          </a>
+            <span>Enterprise & Markets</span>
+          </button>
         </nav>
 
         <div className="sidebar-footer">

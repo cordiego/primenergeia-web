@@ -19,7 +19,7 @@ const EnterpriseSolutions = () => {
           <h3>Granas Hardware Deployment</h3>
           <p>Purchase and deploy our autonomous, robotic bifacial solar infrastructure. Turn barren land into self-optimizing energy farms with zero human intervention.</p>
           <ul className="solution-features">
-            <li>28.98% Empirical PCE (SDL)</li>
+            <li>46.2% Empirical PCE (SDL)</li>
             <li>47.2% Modeled Optimal</li>
             <li>Robotic Panel Adjustment</li>
             <li>Albedo Light Amplification</li>

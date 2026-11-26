@@ -1,0 +1,262 @@
+.idash-container {
+  background: linear-gradient(135deg, #090e17 0%, #121929 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.idash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(18, 25, 41, 0.5);
+}
+
+.idash-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.idash-nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.idash-tab {
+  background: none;
+  border: none;
+  color: #5a657e;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.idash-tab:hover {
+  color: #fff;
+}
+
+.idash-tab.active {
+  color: #fff;
+  border-bottom-color: #00d1ff;
+}
+
+.idash-controls {
+  display: flex;
+  align-items: center;
+  color: #5a657e;
+}
+
+.idash-content {
+  padding: 2rem;
+  min-height: 500px;
+}
+
+.idash-telemetry-view, .idash-grid-view {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.idash-telemetry-view > div, .idash-grid-view > div {
+  min-width: 0;
+}
+
+.idash-card {
+  background: rgba(20, 26, 40, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.chart-header h3 {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: #fff;
+  margin: 0;
+}
+
+.chart-badge {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #a0aec0;
+}
+
+.chart-wrapper {
+  flex-grow: 1;
+  min-height: 300px;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #a0aec0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-item .dot {
+  width: 12px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.architecture-card h3 {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.layer-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.layer-item .tags {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.layer-item .tags span {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.idash-side-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.grid-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grid-card h3 {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+  align-self: flex-start;
+}
+
+.grid-image {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.status-card p {
+  color: #a0aec0;
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.status-card h2, .status-card h3 {
+  margin: 0 0 1rem 0;
+}
+
+.text-green { color: #00ff9d; }
+.text-cyan { color: #00d1ff; }
+.text-purple { color: #c77dff; }
+
+.idash-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.kpi-label {
+  color: #a0aec0;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.kpi-subtext {
+  color: #5a657e;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  color: #a0aec0;
+  max-width: 400px;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .idash-telemetry-view, .idash-grid-view {
+    grid-template-columns: 1fr;
+  }
+  .idash-nav {
+    display: none; /* Hide on very small screens or make a dropdown */
+  }
+}
