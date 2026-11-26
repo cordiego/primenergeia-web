@@ -82,11 +82,11 @@ export default function ShowroomHeader({ activeRoute, lang, setLang, onOpenOrder
           <div className="strip-metrics">
             <span>
               <span className="strip-dot" aria-hidden="true" />
-              PRIMEnergeia S.A.S. (MX) · PRIMEnergeia LLC (Wyoming, USA)
+              PRIMEnergeia LLC (Wyoming, USA) · Mercury Corporate Treasury
             </span>
+            <span>IBKR Institutional Custody (1x Spot &amp; T-Bills)</span>
             <span>HJB FOC &lt;100 µs</span>
-            <span>CFDI 4.0 · 100% LOCAL-ONLY</span>
-            <span>CDMX · MERCADO ELÉCTRICO &amp; FINTECH</span>
+            <span>ZERO-CLOUD PYTHON</span>
           </div>
           <div>
             <a href="mailto:diego@primenergeia.com" style={{ color: 'var(--gold-bright)', textDecoration: 'none' }}>
@@ -146,12 +146,11 @@ export default function ShowroomHeader({ activeRoute, lang, setLang, onOpenOrder
               className="btn btn-gold btn-sm"
               onClick={() =>
                 onOpenOrder({
-                  product: 'PRIME-FiscalSAT™ · Piloto 24h ($0 MXN)',
-                  sbu: 'SBU 5 · Fiscal Intelligence',
+                  product: 'PRIME-FiscalSAT™ · Piloto de Validación 24h ($0 USD)',
                 })
               }
             >
-              {lang === 'es' ? 'Contratar / Piloto' : 'Start Pilot'}
+              {lang === 'es' ? 'Contratar / Piloto' : 'Engage / Pilot'}
               <ArrowUpRight size={15} aria-hidden="true" />
             </button>
           </div>

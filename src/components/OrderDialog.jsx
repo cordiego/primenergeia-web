@@ -1,15 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Copy, Mail, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Copy, Landmark, Mail, ShieldCheck } from 'lucide-react';
 
 const PRODUCT_OPTIONS = [
-  'PRIME-FiscalSAT™ · Piloto de Validación 24h ($0 MXN)',
-  'PRIME-FiscalSAT™ · Sprint Cierre Fiscal 2026 ($12,000 MXN)',
-  'PRIME-FiscalSAT™ · Despacho Pro 15 RFCs ($25,000 MXN)',
-  'PRIME-CodigoRed™ · Diagnóstico CRE RES/550/2021 ($15,000 MXN)',
-  'PRIME-Swarm™ · Control Óptimo HJB BESS ($2,500 USD / $35k MXN)',
-  'PRIME-CierreSolar™ / PRIME-PPAGuard™ · Licencia Comercial',
-  'Eureka Sovereign™ (LLC) · Consulta Institucional / Tear-Sheet LP',
-  'Granas Sovereign™ / PRIME Power · Colaboración R&D / IP',
+  'PRIME-FiscalSAT™ · Piloto de Validación 24h ($0 USD)',
+  'PRIME-FiscalSAT™ · Sprint Cierre Fiscal 2026 ($650 USD / $12,000 MXN)',
+  'PRIME-FiscalSAT™ · Despacho Pro 15 RFCs ($1,350 USD / $25,000 MXN)',
+  'PRIME-Swarm™ · Control Óptimo HJB BESS ($2,500 USD / Sprint)',
+  'PRIME-CodigoRed™ · Diagnóstico CRE RES/550/2021 ($850 USD / $15k MXN)',
+  'PRIME-PPAGuard™ / PRIME-CierreSolar™ · Licencia Comercial',
+  'Eureka Sovereign™ (LLC) · Institutional DDQ & IBKR Tear-Sheet',
+  'Granas Sovereign™ O₂ Panel / PRIME Power H₂ · R&D & IP Licensing',
 ];
 
 export default function OrderDialog({ orderContext, onClose, lang }) {
@@ -17,10 +17,10 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
   const formRef = useRef(null);
   const announcerRef = useRef(null);
   const [selectedProduct, setSelectedProduct] = useState(PRODUCT_OPTIONS[0]);
+  const [settlement, setSettlement] = useState('Mercury US ACH / Domestic Wire (USD)');
   const [submittedOrder, setSubmittedOrder] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  // Sync modal open/close cleanly via native showModal() (modern-web-guidance: dialog)
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -33,15 +33,12 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
       setSelectedProduct(match);
       setSubmittedOrder(null);
       setCopied(false);
-      if (!dialog.open) {
-        dialog.showModal();
-      }
+      if (!dialog.open) dialog.showModal();
     } else if (dialog.open) {
       dialog.close();
     }
   }, [orderContext]);
 
-  // Native close cleanup + closedby="any" pointerdown/pointerup fallback + ARIA validation sync
   useEffect(() => {
     const dialog = dialogRef.current;
     const form = formRef.current;
@@ -53,7 +50,6 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
     };
     dialog.addEventListener('close', handleClose);
 
-    // Fallback for browsers lacking closedby="any" (e.g. Safari)
     let cleanupBackdrop = () => {};
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       const outside = (e) => {
@@ -61,12 +57,8 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
         return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
       };
       let pressedOutside = false;
-      const onDown = (e) => {
-        pressedOutside = outside(e);
-      };
-      const onUp = (e) => {
-        if (pressedOutside && outside(e)) dialog.close();
-      };
+      const onDown = (e) => { pressedOutside = outside(e); };
+      const onUp = (e) => { if (pressedOutside && outside(e)) dialog.close(); };
       dialog.addEventListener('pointerdown', onDown);
       dialog.addEventListener('pointerup', onUp);
       cleanupBackdrop = () => {
@@ -75,7 +67,6 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
       };
     }
 
-    // ARIA & fallback sync for validate-input-after-interaction
     const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
     const dirtyState = new WeakMap();
     let announceTimer = null;
@@ -83,9 +74,7 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
     const linkError = (el, shown) => {
       const errId = el.dataset.error;
       if (!errId) return;
-      const ids = (el.getAttribute('aria-describedby') || '')
-        .split(/\s+/)
-        .filter((id) => id && id !== errId);
+      const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errId);
       if (shown) ids.push(errId);
       if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
       else el.removeAttribute('aria-describedby');
@@ -101,7 +90,6 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
         el.classList.toggle('user-invalid-fallback', invalid);
         el.classList.toggle('user-valid-fallback', !invalid);
       }
-
       el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
       linkError(el, invalid);
 
@@ -117,9 +105,7 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
       }
     };
 
-    form.querySelectorAll('input, select, textarea').forEach((el) => {
-      el.setAttribute('aria-invalid', 'false');
-    });
+    form.querySelectorAll('input, select, textarea').forEach((el) => el.setAttribute('aria-invalid', 'false'));
 
     const onBlur = (e) => {
       const st = dirtyState.get(e.target) || { hasInteracted: false, hasBlurred: false };
@@ -162,37 +148,41 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
       return;
     }
     const fd = new FormData(form);
-    const payload = {
+    const refId = `PRG-2026-${String(Math.floor(1000 + Math.random() * 9000))}`;
+    setSubmittedOrder({
+      refId,
       name: String(fd.get('name') || '').trim(),
       org: String(fd.get('organization') || '').trim(),
       email: String(fd.get('email') || '').trim(),
       product: String(fd.get('product') || selectedProduct),
+      settlement: String(fd.get('settlement') || settlement),
       volume: String(fd.get('volume') || '').trim(),
       notes: String(fd.get('notes') || '').trim(),
-    };
-    setSubmittedOrder(payload);
+    });
   };
 
   const buildMailto = (o) => {
-    const subj = `[PRIMEnergeia Commercial Desk] ${o.product} — ${o.org}`;
+    const subj = `[PRIMEnergeia LLC · ${o.refId}] ${o.product} — ${o.org}`;
     const body = [
-      `Hola Diego / Equipo PRIMEnergeia,`,
+      `Hello Diego / PRIMEnergeia LLC Institutional Desk,`,
       ``,
-      `Solicito arranque comercial desde www.primenergeia.com:`,
-      `• Producto / Paquete: ${o.product}`,
-      `• Contacto: ${o.name}`,
-      `• Empresa / Despacho: ${o.org}`,
-      `• Correo corporativo: ${o.email}`,
-      `• Volumen / Alcance: ${o.volume || 'Por definir en piloto'}`,
-      `• Notas: ${o.notes || 'Sin comentarios adicionales'}`,
+      `Engagement Reference: ${o.refId}`,
+      `Contracting Entity: PRIMEnergeia LLC (Wyoming, USA)`,
+      `Preferred Treasury Rail: ${o.settlement}`,
+      `• Product / Mandate: ${o.product}`,
+      `• Contact: ${o.name}`,
+      `• Organization: ${o.org}`,
+      `• Work Email: ${o.email}`,
+      `• Scope / Volume: ${o.volume || 'To be confirmed on pilot kickoff'}`,
+      `• Notes: ${o.notes || 'None'}`,
       ``,
-      `Quedo atento para coordinar envío seguro / NDA.`,
+      `Please issue the NDA & Mercury ACH/Wire Commercial Invoice instructions.`,
     ].join('\n');
     return `mailto:diego@primenergeia.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
   };
 
   const copySummary = async (o) => {
-    const text = `PRIMEnergeia Order | ${o.product} | ${o.name} (${o.org}) | ${o.email} | ${o.volume} | ${o.notes}`;
+    const text = `[${o.refId}] PRIMEnergeia LLC | ${o.product} | ${o.name} (${o.org}) | ${o.email} | ${o.settlement}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -217,10 +207,10 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
           <div>
             <div className="eyebrow" style={{ marginBlockEnd: '0.25rem' }}>
               <ShieldCheck size={14} aria-hidden="true" />
-              {es ? 'Mesa Comercial Directa · SLA < 24h' : 'Direct Commercial Desk · < 24h SLA'}
+              PRIMEnergeia LLC (Wyoming) · Mercury Bank Settlement
             </div>
             <h1 id="order-dialog-title">
-              {es ? 'Solicitar Piloto o Contratación Directa' : 'Request Pilot or Commercial Engagement'}
+              {es ? 'Mesa de Contratación & Pilotos Institucionales' : 'Institutional Engagement & Checkout Desk'}
             </h1>
           </div>
           <button
@@ -234,40 +224,60 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
         </div>
 
         <div className="dialog-body">
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.6rem',
+              padding: '0.65rem 0.85rem',
+              borderRadius: 'var(--radius-sm)',
+              background: 'rgba(200,164,93,0.08)',
+              border: '1px solid rgba(200,164,93,0.28)',
+              fontSize: '0.77rem',
+              color: 'var(--text-secondary)',
+              marginBlockEnd: '1rem',
+            }}
+          >
+            <Landmark size={16} color="var(--gold)" style={{ flexShrink: 0 }} aria-hidden="true" />
+            <span>
+              {es
+                ? 'Entidad contratante única: PRIMEnergeia LLC (Wyoming, USA). Commercial Invoice con liquidación directa vía Mercury Bank (ACH / Wire / SWIFT).'
+                : 'Sole contracting entity: PRIMEnergeia LLC (Wyoming, USA). Commercial Invoice settled directly via Mercury Bank (US ACH / Wire / SWIFT).'}
+            </span>
+          </div>
+
           {submittedOrder ? (
             <div>
               <div className="confirm-banner">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, marginBlockEnd: '0.35rem' }}>
                   <CheckCircle2 size={18} aria-hidden="true" />
-                  {es ? 'Orden estructurada lista para envío inmediato' : 'Structured commercial order ready to dispatch'}
+                  {es ? `Orden generada · Ref. ${submittedOrder.refId}` : `Engagement generated · Ref. ${submittedOrder.refId}`}
                 </div>
                 <div>
-                  <strong>{submittedOrder.product}</strong> · {submittedOrder.org} ({submittedOrder.email})
+                  <strong>{submittedOrder.product}</strong> · {submittedOrder.org} ({submittedOrder.settlement})
                 </div>
               </div>
-              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginBlockEnd: '1.1rem' }}>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBlockEnd: '1.1rem' }}>
                 {es
-                  ? 'Haz clic abajo para enviar tu solicitud directamente a diego@primenergeia.com con todos los datos precargados (respuesta y NDA en menos de 24 horas).'
-                  : 'Click below to dispatch your pre-filled engagement directly to diego@primenergeia.com (response & NDA within 24 hours).'}
+                  ? 'Envía esta referencia a diego@primenergeia.com para recibir tu NDA, Commercial Invoice de PRIMEnergeia LLC e instrucciones de depósito Mercury en menos de 24 horas.'
+                  : 'Dispatch this reference to diego@primenergeia.com to receive your NDA, PRIMEnergeia LLC Commercial Invoice, and Mercury ACH/Wire instructions within 24 hours.'}
               </p>
               <div className="cta-row">
                 <a className="btn btn-gold" href={buildMailto(submittedOrder)}>
                   <Mail size={16} aria-hidden="true" />
-                  {es ? 'Enviar Solicitud a diego@primenergeia.com' : 'Send to diego@primenergeia.com'}
+                  {es ? 'Enviar Orden a diego@primenergeia.com' : 'Dispatch to diego@primenergeia.com'}
                 </a>
                 <button type="button" className="btn btn-outline" onClick={() => copySummary(submittedOrder)}>
                   <Copy size={15} aria-hidden="true" />
-                  {copied ? (es ? 'Copiado ✓' : 'Copied ✓') : es ? 'Copiar Resumen' : 'Copy Summary'}
+                  {copied ? (es ? 'Copiado ✓' : 'Copied ✓') : es ? 'Copiar Referencia' : 'Copy Reference'}
                 </button>
               </div>
             </div>
           ) : (
             <form ref={formRef} onSubmit={handleSubmit} noValidate>
               <div className="field">
-                <label htmlFor="order-product">{es ? 'Producto / Paquete' : 'Product / Package'}</label>
-                <span id="product-hint" className="hint">
-                  {es ? 'Selecciona la solución SBU de interés' : 'Select the target SBU solution'}
-                </span>
+                <label htmlFor="order-product">{es ? 'Producto / Mandato' : 'Product / Mandate'}</label>
+                <span id="product-hint" className="hint">{es ? 'Solución SBU a contratar o evaluar' : 'Target SBU solution or pilot'}</span>
                 <select
                   id="order-product"
                   name="product"
@@ -277,18 +287,31 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
                   required
                 >
                   {PRODUCT_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
+                    <option key={opt} value={opt}>{opt}</option>
                   ))}
                 </select>
               </div>
 
               <div className="field">
+                <label htmlFor="order-settlement">{es ? 'Método de Pago Fácil (Mercury Bank · PRIMEnergeia LLC)' : 'Easy Payment Rail (Mercury Bank · PRIMEnergeia LLC)'}</label>
+                <span id="settle-hint" className="hint">{es ? 'Emitimos link seguro de pago Mercury (ACH / Tarjeta) o instrucciones Wire en < 24h — sin exponer cuentas públicas' : 'We issue a secure Mercury Hosted Payment Link (ACH / Card) or Wire instructions within 24h'}</span>
+                <select
+                  id="order-settlement"
+                  name="settlement"
+                  value={settlement}
+                  onChange={(e) => setSettlement(e.target.value)}
+                  aria-describedby="settle-hint"
+                >
+                  <option value="Mercury Hosted Payment Link — ACH / Credit Card (USD)">Mercury Hosted Pay Link — ACH / Card (USD · Instant)</option>
+                  <option value="Mercury US Domestic Wire — Same-Day (USD)">Mercury US Domestic Wire — Same-Day (USD)</option>
+                  <option value="Mercury International SWIFT Wire — Mexico / Global (USD)">Mercury International SWIFT — Mexico / Global (USD)</option>
+                  <option value="24h Validation Pilot ($0 · No Payment Required)">24h Validation Pilot ($0 · No Payment Required)</option>
+                </select>
+              </div>
+
+              <div className="field">
                 <label htmlFor="order-name">{es ? 'Nombre completo' : 'Full name'}</label>
-                <span id="name-hint" className="hint">
-                  {es ? 'Socio, Director o responsable técnico' : 'Partner, Director, or technical lead'}
-                </span>
+                <span id="name-hint" className="hint">{es ? 'Socio, PM, Director o responsable técnico' : 'Partner, PM, Director, or technical lead'}</span>
                 <input
                   id="order-name"
                   name="name"
@@ -299,7 +322,7 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
                   autoFocus
                   aria-describedby="name-hint"
                   data-error="name-error"
-                  placeholder="Lic. / Ing. ..."
+                  placeholder="Name / Title"
                 />
                 <div id="name-error" className="error-msg">
                   <span role="img" aria-label="Error">⚠</span>{' '}
@@ -308,10 +331,8 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
               </div>
 
               <div className="field">
-                <label htmlFor="order-org">{es ? 'Despacho / Empresa' : 'Firm / Organization'}</label>
-                <span id="org-hint" className="hint">
-                  {es ? 'Nombre comercial o razón social' : 'Company or firm name'}
-                </span>
+                <label htmlFor="order-org">{es ? 'Fondo / Despacho / Empresa' : 'Fund / Firm / Organization'}</label>
+                <span id="org-hint" className="hint">{es ? 'Razón social o nombre institucional' : 'Legal or institutional name'}</span>
                 <input
                   id="order-org"
                   name="organization"
@@ -321,19 +342,17 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
                   autoComplete="organization"
                   aria-describedby="org-hint"
                   data-error="org-error"
-                  placeholder={es ? 'Ej. Despacho Fiscal CDMX / EPC Solar' : 'e.g. Institutional Partner LLC'}
+                  placeholder={es ? 'Ej. Fondo / Despacho Fiscal / EPC Solar' : 'e.g. Institutional Fund / EPC / Tax Firm'}
                 />
                 <div id="org-error" className="error-msg">
                   <span role="img" aria-label="Error">⚠</span>{' '}
-                  {es ? 'Indica el nombre de tu despacho o empresa.' : 'Enter your firm or company name.'}
+                  {es ? 'Indica el nombre de tu organización.' : 'Enter your organization name.'}
                 </div>
               </div>
 
               <div className="field">
-                <label htmlFor="order-email">{es ? 'Correo corporativo' : 'Work email'}</label>
-                <span id="email-hint" className="hint">
-                  {es ? 'Formato: socio@tudespacho.com.mx' : 'Format: name@company.com'}
-                </span>
+                <label htmlFor="order-email">{es ? 'Correo institucional' : 'Institutional email'}</label>
+                <span id="email-hint" className="hint">{es ? 'Formato: nombre@organizacion.com' : 'Format: name@organization.com'}</span>
                 <input
                   id="order-email"
                   name="email"
@@ -342,44 +361,30 @@ export default function OrderDialog({ orderContext, onClose, lang }) {
                   autoComplete="email"
                   aria-describedby="email-hint"
                   data-error="email-error"
-                  placeholder="contacto@empresa.com"
+                  placeholder="partner@firm.com"
                 />
                 <div id="email-error" className="error-msg">
                   <span role="img" aria-label="Error">⚠</span>{' '}
-                  {es ? 'Ingresa un correo válido en formato usuario@dominio.com.' : 'Enter a valid email address (you@company.com).'}
+                  {es ? 'Ingresa un correo válido (usuario@dominio.com).' : 'Enter a valid email address (you@firm.com).'}
                 </div>
               </div>
 
               <div className="field">
-                <label htmlFor="order-volume">{es ? 'Volumen estimado (opcional)' : 'Estimated volume (optional)'}</label>
-                <span id="vol-hint" className="hint">
-                  {es ? 'Ej. 5 RFCs / 1 planta GDMTH 2 MW / consulta LP' : 'e.g. 5 RFCs / 2 MW BESS site / LP inquiry'}
-                </span>
-                <input
-                  id="order-volume"
-                  name="volume"
-                  type="text"
-                  aria-describedby="vol-hint"
-                  placeholder={es ? 'Ej. 5 RFCs cierre diciembre' : 'e.g. 5 corporate RFCs'}
-                />
-              </div>
-
-              <div className="field">
-                <label htmlFor="order-notes">{es ? 'Contexto o fecha objetivo (opcional)' : 'Context or target date (optional)'}</label>
+                <label htmlFor="order-notes">{es ? 'Alcance / Fecha objetivo (opcional)' : 'Scope / Target timeline (optional)'}</label>
                 <textarea
                   id="order-notes"
                   name="notes"
                   rows={2}
-                  placeholder={es ? '¿Deseas iniciar con 1 RFC piloto sin costo o NDA previo?' : 'Would you like to begin with a 24h free pilot or NDA?'}
+                  placeholder={es ? 'Ej. 5 RFCs diciembre, planta 2 MW ERCOT/GDMTH, o solicitud de DDQ...' : 'e.g. 5 RFCs close, 2 MW BESS site, or DDQ call...'}
                 />
               </div>
 
-              <div className="cta-row" style={{ justifyContent: 'flex-end', marginBlockStart: '1.25rem' }}>
+              <div className="cta-row" style={{ justifyContent: 'flex-end', marginBlockStart: '1.15rem' }}>
                 <button type="button" className="btn btn-outline" onClick={() => dialogRef.current?.close()}>
                   {es ? 'Cancelar' : 'Cancel'}
                 </button>
                 <button type="submit" className="btn btn-gold">
-                  {es ? 'Generar Solicitud Comercial →' : 'Generate Commercial Order →'}
+                  {es ? 'Generar Orden Comercial LLC →' : 'Generate LLC Order →'}
                 </button>
               </div>
             </form>
