@@ -685,8 +685,6 @@ export function SovereignStudioPage({ lang, onOpenOrder }) {
   const works = [
     { src: '/gallery/syren.jpg', title: 'SYREN × PYRAMIDS · SBU 9' },
     { src: '/gallery/midnight.jpg', title: 'MIDNIGHT STAR BOY · SBU 9' },
-    { src: '/gallery/ibiza.jpg', title: 'PRIME ESTATES · IBIZA (SBU 7)' },
-    { src: '/gallery/courchevel.jpg', title: 'PRIME ESTATES · COURCHEVEL (SBU 7)' },
   ];
 
   return (
