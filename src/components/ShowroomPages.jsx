@@ -102,6 +102,98 @@ export function HomeOverview({ lang, onOpenOrder }) {
         </div>
       </section>
 
+      {/* Institutional Validation & Proof-of-Work (Zero Fake Reviews — 100% Verifiable) */}
+      <div className="sec-head" style={{ marginBlockStart: '1.5rem' }}>
+        <div>
+          <div className="eyebrow">
+            <Shield size={14} aria-hidden="true" />
+            {es ? 'Validación Institucional · Evidencia Verificable (Cero Reseñas Falsas)' : 'Institutional Validation · Verifiable Proof-of-Work'}
+          </div>
+          <h2>{es ? 'Infraestructura Real & Benchmarks Auditables' : 'Verified Infrastructure & Auditable Benchmarks'}</h2>
+          <p>
+            {es
+              ? 'En lugar de testimonios anónimos de marketing, respaldamos cada producto con rieles bancarios y de custodia reales, evidencia empírica reproducible y un piloto gratuito de 24 horas antes de cualquier pago.'
+              : 'Instead of unverified retail testimonials, every product is backed by real US banking & custody rails, reproducible empirical benchmarks, and a zero-cost 24-hour validation pilot before settlement.'}
+          </p>
+        </div>
+        <a className="btn btn-outline btn-sm" href="#/sovereign-studio">
+          {es ? 'Ver Checklist DDQ Completo →' : 'Full DDQ Checklist →'}
+        </a>
+      </div>
+
+      <div className="trust-bar" aria-label="Institutional Infrastructure Rails">
+        <div className="trust-pill">
+          <div className="t-top">{es ? 'Entidad Legal' : 'Legal Entity'}</div>
+          <div className="t-val">PRIMEnergeia LLC (WY)</div>
+        </div>
+        <div className="trust-pill">
+          <div className="t-top">{es ? 'Tesorería US' : 'US Treasury'}</div>
+          <div className="t-val">Mercury Bank (ACH/Wire)</div>
+        </div>
+        <div className="trust-pill">
+          <div className="t-top">{es ? 'Custodia Quant' : 'Quant Custody'}</div>
+          <div className="t-val">Interactive Brokers LLC</div>
+        </div>
+        <div className="trust-pill">
+          <div className="t-top">{es ? 'Base Matemática' : 'Math Foundation'}</div>
+          <div className="t-val">ITAM · HJB / Stochastic</div>
+        </div>
+        <div className="trust-pill">
+          <div className="t-top">{es ? 'Seguridad Datos' : 'Data Privacy'}</div>
+          <div className="t-val">100% Zero-Cloud Local</div>
+        </div>
+      </div>
+
+      <div className="proof-grid">
+        <article className="sbu-card">
+          <div>
+            <div className="sbu-badge-row"><span className="pill-emerald">LIVE SAVE · NOV 2026</span></div>
+            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'Compuerta VIX Verificada' : 'Verified VIX Kill-Gate Save'}</h3>
+            <p>
+              {es
+                ? 'Del 21 al 26 nov (VIX 26.8–35.9), el bloqueo determinístico mantuvo $0 en riesgo alcista apalancado mientras SNXX cayó -43.2%.'
+                : 'During Nov 21–26 (VIX 26.8–35.9), our deterministic Kill-Gate held $0 long leveraged risk while SNXX fell -43.2%.'}
+            </p>
+          </div>
+        </article>
+
+        <article className="sbu-card">
+          <div>
+            <div className="sbu-badge-row"><span className="pill-gold">249-DAY OHLC AUDIT</span></div>
+            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'Backtest Sin Lookahead' : 'Zero-Lookahead OHLC Audit'}</h3>
+            <p>
+              {es
+                ? 'VIX rezagado T-1, gaps overnight reales y comisiones 0.58% RT: SNDQ intradía Sharpe 2.78 (-0.65% MaxDD); SNDK 1x Sharpe 1.18.'
+                : 'T-1 lagged VIX, real overnight gaps & 0.58% RT fees: SNDQ intraday 2.78 Sharpe (-0.65% MaxDD); SNDK 1x 1.18 Sharpe.'}
+            </p>
+          </div>
+        </article>
+
+        <article className="sbu-card">
+          <div>
+            <div className="sbu-badge-row"><span className="pill-slate">STATUTORY SPEC</span></div>
+            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'Alineación Legal Exacta' : 'Direct Statutory Alignment'}</h3>
+            <p>
+              {es
+                ? 'Reglas determinísticas codificadas sobre Art. 27 Fracc. III LISR, Art. 5 LIVA, Art. 78 LISR y CRE RES/550/2021 (<100 µs HJB).'
+                : 'Deterministic Python rules mapped directly to Mexican Art. 27 LISR, Art. 5 LIVA, Art. 78 LISR & CRE RES/550/2021.'}
+            </p>
+          </div>
+        </article>
+
+        <article className="sbu-card featured">
+          <div>
+            <div className="sbu-badge-row"><span className="pill-gold">VERIFY BEFORE YOU PAY</span></div>
+            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'Garantía Piloto 24h ($0)' : '24h Free Pilot Guarantee'}</h3>
+            <p>
+              {es
+                ? 'Prueba el motor sobre 1 RFC o 1 CSV anonimizado antes de pagar un centavo. Cero confianza ciega; validación directa sobre tus propios datos.'
+                : 'Verify outputs on 1 anonymized RFC or plant CSV in 24h before settling a single dollar via Mercury Bank.'}
+            </p>
+          </div>
+        </article>
+      </div>
+
       {/* Featured Interactive Showcase Preview: Granas O2 Panel Art-Meets-Physics */}
       <div className="sec-head">
         <div>
