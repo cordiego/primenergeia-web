@@ -1,25 +1,840 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PRIMEnergeia LLC | Institutional Engineering &amp; Product Showroom</title>
-    <meta name="description" content="PRIMEnergeia LLC (Wyoming, USA) — Institutional deterministic software &amp; physical-layer engineering: PRIME-FiscalSAT CFDI 4.0 Auditing, Continuous HJB Grid/BESS Control, Eureka Systematic Quant, and Granas Photoelectrochemical Materials." />
-    <meta name="author" content="PRIMEnergeia LLC" />
-    <link rel="canonical" href="https://www.primenergeia.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.primenergeia.com/" />
-    <meta property="og:title" content="PRIMEnergeia LLC | Institutional Product Showroom" />
-    <meta property="og:description" content="Live product mechanics, verified benchmarks, and direct institutional engagement across FiscalSAT, Continuous HJB Grid Control, Eureka Quant, and Granas O2 Materials." />
-    <meta property="og:image" content="https://www.primenergeia.com/architecture.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/index-CQ3og5YX.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CdoAhRqM.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04060B">
+<title>PRIMEnergeia — Control the physics of energy.</title>
+<meta name="description" content="PRIMEnergeia LLC builds the control layer for the energy transition: Hamilton–Jacobi–Bellman grid control software, cryptographically verified stabilization, and Granas tandem solar — modular from 100 MW to 10 GW.">
+<meta property="og:title" content="PRIMEnergeia — Control the physics of energy.">
+<meta property="og:description" content="Grid control software, verified stabilization, and Granas tandem solar. Wyoming, USA.">
+<link rel="canonical" href="https://www.primenergeia.com/">
+<meta property="og:url" content="https://www.primenergeia.com/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #04060B;
+    --ink: #F4F1EA;
+    --muted: #8E96A8;
+    --faint: #4A5266;
+    --line: rgba(244, 241, 234, 0.08);
+    --gold: #E2C27A;
+    --gold-deep: #B8913F;
+    --green: #39E6A1;
+    --red: #FF5A72;
+    --panel: rgba(14, 19, 31, 0.72);
+    --in-oklab: ;
+    --wrap: min(1240px, 100% - 48px);
+  }
+  @supports (background: linear-gradient(in oklab, #000, #fff)) {
+    :root { --in-oklab: in oklab; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    html { scroll-behavior: smooth; }
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .wrap { width: var(--wrap); margin-inline: auto; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+  }
+  .gold-text {
+    background: linear-gradient(100deg var(--in-oklab), #F6E2AE, var(--gold) 45%, var(--gold-deep));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Scroll progress */
+  #progress {
+    position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 100;
+    background: linear-gradient(90deg var(--in-oklab), var(--gold-deep), var(--gold), var(--green));
+    transform-origin: 0 50%; transform: scaleX(0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes grow-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      #progress { animation: grow-progress auto linear; animation-timeline: scroll(root); }
+    }
+  }
+
+  /* Nav */
+  header.nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    background: rgba(4, 6, 11, 0.62);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
+  .logo { font-weight: 800; letter-spacing: 0.04em; font-size: 17px; }
+  .logo b { color: var(--gold); font-weight: 800; }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: 13.5px; color: var(--muted); }
+  nav a:hover, nav a:focus-visible { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .btn-gold { background: var(--gold); color: #0A0C12; box-shadow: 0 8px 30px rgba(226, 194, 122, 0.25); }
+  .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 12px 40px rgba(226, 194, 122, 0.35); }
+  .btn-ghost { border: 1px solid rgba(244, 241, 234, 0.18); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--gold); }
+  .btn:focus-visible, nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .nav .btn { padding: 9px 16px; font-size: 13px; }
+  @media (max-width: 860px) { nav ul { display: none; } }
+
+  /* Hero */
+  .hero {
+    position: relative; min-height: min(100svh, 1040px); display: grid; align-items: center;
+    padding: 120px 0 80px; isolation: isolate;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background:
+      radial-gradient(60% 50% at 78% 18%, rgba(226, 194, 122, 0.16), transparent 70%),
+      radial-gradient(45% 40% at 12% 85%, rgba(57, 230, 161, 0.08), transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: -1; opacity: 0.5;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(70% 60% at 50% 40%, #000 30%, transparent 85%);
+  }
+  .hero h1 {
+    font-size: clamp(44px, 8.2vw, 116px); line-height: 0.98; letter-spacing: -0.045em;
+    font-weight: 700; max-width: 12ch; margin: 22px 0 28px;
+  }
+  .hero p.lead { font-size: clamp(17px, 1.6vw, 21px); color: var(--muted); max-width: 58ch; font-weight: 400; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+
+  .scope {
+    margin-top: 72px; border: 1px solid var(--line); border-radius: 20px;
+    background: linear-gradient(180deg var(--in-oklab), rgba(14, 19, 31, 0.85), rgba(8, 11, 19, 0.6));
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 30px 80px rgba(0,0,0,0.5);
+    padding: 22px 24px 18px; overflow: hidden;
+  }
+  .scope-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .scope-top .live { color: var(--green); }
+  .scope-top .live::before {
+    content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green); margin-right: 8px; vertical-align: middle;
+  }
+  .scope svg { width: 100%; height: 180px; display: block; }
+  .legend { display: flex; gap: 24px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 18px; height: 2px; vertical-align: middle; margin-right: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .scope-top .live::before { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.3; } }
+    .trace { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 3.2s cubic-bezier(.6,.1,.2,1) 0.4s forwards; }
+    .trace.hjb { animation-delay: 0.9s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+  }
+
+  /* Sections */
+  section { padding: clamp(96px, 14vw, 180px) 0; border-top: 1px solid var(--line); position: relative; }
+  .sec-head { max-width: 860px; margin-bottom: 64px; }
+  .sec-head h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; margin-top: 18px; }
+  .sec-head p { color: var(--muted); font-size: 18px; margin-top: 20px; max-width: 62ch; }
+
+  /* Statement */
+  .statement p {
+    font-size: clamp(28px, 4vw, 52px); line-height: 1.18; letter-spacing: -0.03em;
+    font-weight: 500; max-width: 22ch;
+  }
+  .statement p span { color: var(--faint); }
+
+  /* Engines */
+  .engines { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+  .engine {
+    background: var(--bg); padding: clamp(32px, 4vw, 52px); min-height: 340px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+    transition: background 0.35s ease;
+  }
+  .engine:hover { background: linear-gradient(180deg var(--in-oklab), rgba(226, 194, 122, 0.06), var(--bg)); }
+  .engine .num { font-size: 13px; color: var(--gold); }
+  .engine h3 { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.02em; margin: 14px 0 12px; font-weight: 600; }
+  .engine p { color: var(--muted); font-size: 15.5px; max-width: 46ch; }
+  .engine .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .engine .tags span { font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
+  @media (max-width: 820px) { .engines { grid-template-columns: 1fr; } }
+
+  /* Scale ladder */
+  .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .rung {
+    border: 1px solid var(--line); border-radius: 20px; padding: 30px 26px;
+    background: var(--panel); position: relative; overflow: hidden;
+  }
+  .rung::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 3px;
+    background: linear-gradient(90deg var(--in-oklab), var(--gold-deep), var(--gold));
+    transform-origin: 0 50%; transform: scaleX(var(--fill, 0.25));
+  }
+  .rung .mw { font-size: clamp(40px, 4.4vw, 60px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+  .rung .mw small { font-size: 0.4em; color: var(--muted); font-weight: 500; margin-left: 4px; letter-spacing: 0; }
+  .rung h4 { font-size: 15px; margin: 18px 0 8px; font-weight: 600; }
+  .rung p { font-size: 14px; color: var(--muted); }
+  .rung .stage { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  @media (max-width: 980px) { .ladder { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .ladder { grid-template-columns: 1fr; } }
+
+  /* Proof */
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .proof div { padding: 36px 24px 36px 0; border-bottom: 1px solid var(--line); }
+  .proof .v { font-size: clamp(34px, 3.6vw, 52px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+  .proof .k { font-size: 13.5px; color: var(--muted); margin-top: 12px; max-width: 26ch; }
+  @media (max-width: 860px) { .proof { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Tables (tokenization + audit) */
+  .table-wrapper {
+    overflow: auto; max-inline-size: 100%; container-type: inline-size;
+    border: 1px solid var(--line); border-radius: 20px; background: var(--panel);
+  }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; }
+  caption { text-align: left; caption-side: bottom; padding: 14px 22px; font-size: 12.5px; color: var(--muted); }
+  thead th {
+    position: sticky; inset-block-start: 0; z-index: 1; background: #0B101B; text-align: left;
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+    font-weight: 600; padding: 16px 22px; border-bottom: 1px solid var(--line);
+  }
+  tbody th, tbody td { padding: 18px 22px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody th { color: var(--gold); font-weight: 600; white-space: nowrap; }
+  tbody td { color: #C9CEDA; }
+  tbody td code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--ink); overflow-wrap: anywhere; }
+  @container (width < 640px) {
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tbody tr { padding: 14px 6px; border-bottom: 1px solid var(--line); }
+    tbody th, tbody td { border: 0; padding: 6px 16px; }
+    td[data-label]::before { content: attr(data-label) " · "; color: var(--muted); font-size: 12px; }
+  }
+  .engine.wide { grid-column: 1 / -1; min-height: 0; }
+
+  /* Plant simulator */
+  .sim { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; accent-color: var(--gold); }
+  @media (max-width: 1000px) { .sim { grid-template-columns: 1fr; } }
+  .sim form, .sim .out { border: 1px solid var(--line); border-radius: 20px; background: var(--panel); padding: 26px; }
+  .sim form { display: grid; gap: 20px; position: sticky; top: 90px; }
+  @media (max-width: 1000px) { .sim form { position: static; } }
+  .field label { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .field output { color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .field input[type=range] { width: 100%; }
+  @supports not (accent-color: auto) {
+    .field input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; height: 18px; }
+    .field input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 4px; background: rgba(244,241,234,0.18); }
+    .field input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--gold); margin-top: -5px; }
+    .field input[type=range]::-moz-range-track { height: 6px; border-radius: 4px; background: rgba(244,241,234,0.18); }
+    .field input[type=range]::-moz-range-progress { height: 6px; border-radius: 4px; background: var(--gold); }
+    .field input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--gold); border: 0; }
+  }
+  .field select {
+    width: 100%; background: #0B101B; color: var(--ink); border: 1px solid rgba(244,241,234,0.16);
+    border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px;
+  }
+  .field select:focus-visible, .field input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .sim .note { font-size: 12px; color: var(--faint); line-height: 1.5; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+  .kpi { border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .kpi .l { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .kpi .v { font-size: clamp(20px, 2vw, 28px); font-weight: 600; letter-spacing: -0.02em; margin-top: 6px; }
+  .kpi .s { font-size: 12px; color: var(--green); margin-top: 4px; }
+  @media (max-width: 640px) { .kpis { grid-template-columns: 1fr 1fr; } }
+  .molecules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
+  .mol { border-radius: 14px; padding: 16px; background: linear-gradient(180deg var(--in-oklab), rgba(57,230,161,0.07), transparent); border: 1px solid var(--line); }
+  .mol .f { font-size: 22px; font-weight: 700; }
+  .mol .t { font-size: 15px; margin-top: 6px; }
+  .mol .n { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  @media (max-width: 760px) { .molecules { grid-template-columns: 1fr 1fr; } }
+  .freq svg { width: 100%; height: 170px; display: block; border-radius: 12px; background: #070A12; }
+  .cmp td.up { color: var(--green); }
+  .cmp td.dn { color: var(--red); }
+
+  /* Eureka telegram demo */
+  .tg-wrap { display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: center; }
+  @media (max-width: 960px) { .tg-wrap { grid-template-columns: 1fr; } }
+  .phone {
+    border: 1px solid rgba(244,241,234,0.14); border-radius: 36px; padding: 14px;
+    background: #0A0E17; box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.06) inset;
+  }
+  .tg-head { display: flex; align-items: center; gap: 12px; padding: 10px 12px 14px; border-bottom: 1px solid var(--line); }
+  .tg-ava { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-deep)); display: grid; place-items: center; color: #0A0C12; font-weight: 800; font-size: 14px; }
+  .tg-head b { display: block; font-size: 14.5px; }
+  .tg-head small { color: var(--green); font-size: 12px; }
+  .tg-log { height: 520px; overflow-y: auto; padding: 16px 8px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+  .msg {
+    align-self: flex-start; max-width: 92%; background: #172033; border-radius: 16px 16px 16px 4px;
+    padding: 11px 14px 8px; font-size: 13.5px; line-height: 1.5; white-space: pre-line;
+  }
+  .msg b { color: #fff; }
+  .msg time { display: block; text-align: right; font-size: 10.5px; color: var(--faint); margin-top: 4px; }
+  .msg.me { align-self: flex-end; background: #2B5278; border-radius: 16px 16px 4px 16px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .msg { animation: pop 0.35s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+  }
+  .tg-foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 8px 4px; font-size: 11.5px; color: var(--faint); }
+  .tg-foot button { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 12px; cursor: pointer; }
+  .tg-foot button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* Business */
+  .biz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .biz article {
+    border: 1px solid var(--line); border-radius: 20px; padding: 34px 28px;
+    background: linear-gradient(180deg var(--in-oklab), rgba(14, 19, 31, 0.9), rgba(4, 6, 11, 0.4));
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .biz h3 { font-size: 21px; letter-spacing: -0.015em; margin: 16px 0 10px; }
+  .biz p { color: var(--muted); font-size: 15px; }
+  .biz ul { list-style: none; margin-top: 22px; display: grid; gap: 10px; font-size: 14px; }
+  .biz li::before { content: "→ "; color: var(--gold); }
+  @media (max-width: 900px) { .biz { grid-template-columns: 1fr; } }
+
+  /* CTA */
+  .cta { text-align: center; }
+  .cta h2 { font-size: clamp(40px, 7vw, 96px); letter-spacing: -0.045em; line-height: 1; font-weight: 700; max-width: 14ch; margin: 22px auto 28px; }
+  .cta p { color: var(--muted); font-size: 18px; max-width: 54ch; margin-inline: auto; }
+  .cta .hero-cta { justify-content: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 13px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+
+  /* Scroll reveals (progressive enhancement) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(48px); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes fill { from { transform: scaleX(0); } }
+      .reveal { animation: rise auto linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+      .rung::after { animation: fill auto linear backwards; animation-timeline: view(); animation-range: entry 40% cover 50%; }
+      .statement p span {
+        background: linear-gradient(90deg, var(--ink) 50%, var(--faint) 50%) 100% 0 / 200% 100% no-repeat;
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        animation: ink auto linear both; animation-timeline: view(); animation-range: cover 15% cover 55%;
+      }
+      @keyframes ink { to { background-position: 0 0; } }
+    }
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="PRIMEnergeia home"><b>PRIME</b>nergeia</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#granas">Granas</a></li>
+        <li><a href="#simulator">Simulator</a></li>
+        <li><a href="#eureka">Eureka</a></li>
+        <li><a href="#proof">Proof</a></li>
+        <li><a href="#tokenization">PoPS Tokens</a></li>
+        <li><a href="#partners">Partners</a></li>
+        <li><a href="executive-brief.html">Brief</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-gold" href="mailto:diego@primenergeia.com?subject=PRIMEnergeia%20%E2%80%94%20Partnership">Talk to us</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="eyebrow">PRIMEnergeia LLC · Wyoming, USA</div>
+      <h1>Control the <span class="gold-text">physics</span> of energy.</h1>
+      <p class="lead">We solve the stochastic Hamilton–Jacobi–Bellman control equation under Debussche (2026) location uncertainty to arrest grid frequency drops sub-cycle, cryptographically attest every stabilized megawatt with Ed25519 Merkle proofs, and engineer Granas 2T perovskite / n-TOPCon tandem solar to scale from 100&nbsp;MW to 10&nbsp;GW.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#partners">Deploy with us →</a>
+        <a class="btn btn-ghost" href="http://127.0.0.1:8788">Interactive Expo Booth</a>
+        <a class="btn btn-ghost" href="executive-brief.html">Executive Brief</a>
+      </div>
+
+      <figure class="scope" aria-label="Simulated grid frequency response: PRIME HJB control versus passive droop">
+        <div class="scope-top">
+          <span class="live mono">PRIME-KERNEL · FREQUENCY RESPONSE</span>
+          <span class="mono">−45 MW contingency · 60.00 Hz nominal · simulation</span>
+        </div>
+        <svg viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-hjb" x1="0" x2="1">
+              <stop offset="0" stop-color="#39E6A1" stop-opacity="0.2"/>
+              <stop offset="0.4" stop-color="#39E6A1"/>
+              <stop offset="1" stop-color="#E2C27A"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="60" x2="1200" y2="60" stroke="rgba(226,194,122,0.35)" stroke-dasharray="4 6"/>
+          <path class="trace pid" fill="none" stroke="#FF5A72" stroke-width="2" stroke-opacity="0.75"
+            d="M0 60 L180 60 C220 60 240 150 290 160 C340 168 370 92 420 96 C470 100 500 132 550 128 C600 124 640 98 690 102 C740 106 790 118 840 114 C900 110 960 104 1020 106 C1080 108 1140 104 1200 104"/>
+          <path class="trace hjb" fill="none" stroke="url(#g-hjb)" stroke-width="3"
+            d="M0 60 L180 60 C210 60 230 84 260 86 C290 88 310 70 340 66 C380 62 420 62 480 61 C600 60 800 60 1200 60"/>
+        </svg>
+        <figcaption class="legend">
+          <span><i style="background:#39E6A1"></i>PRIME Robust HJB control</span>
+          <span><i style="background:#FF5A72"></i>Passive droop (reactive)</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap">
+      <p class="reveal">The grid was built for spinning iron. <span>The next one runs on sunlight, batteries and software — and it needs a mind that reacts in milliseconds, not minutes.</span></p>
+    </div>
+  </section>
+
+  <section id="platform">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">The Platform</div>
+        <h2>One mathematical core. <br>From the crystal lattice to the capital ledger.</h2>
+        <p>Every layer runs on the same engine: stochastic optimal control solved in real time, audited in code, and anchored to physical hardware.</p>
+      </div>
+      <div class="engines">
+        <article class="engine reveal">
+          <div>
+            <div class="num mono">01 / GRID</div>
+            <h3>PRIME Grid Control</h3>
+            <p>Robust Hamilton–Jacobi–Bellman control for batteries and VZA-400 substations. Solves value gradients V(x) and spatial shadow prices Z = ∇ₓV(x) in real time, enforces ICNN convexity, and fails to safe within ≤10&nbsp;ms SCADA interlocks.</p>
+          </div>
+          <div class="tags"><span>RobustHJBSolver</span><span>PRIMStack SCADA</span><span>CENACE VZA-400 Sim</span><span>ERCOT · PJM · CAISO</span></div>
+        </article>
+        <article class="engine reveal">
+          <div>
+            <div class="num mono">02 / PROOF</div>
+            <h3>PoPS · Proof of Physical Stabilization</h3>
+            <p>No fake energy-coin oracles. <code class="mono">TelemetryOracleSigner</code> signs every physical interval in Ed25519, computes SHA-256 Merkle inclusion proofs, and prices HJB-FR stability credits from the live shadow price ∇ₓV(x).</p>
+          </div>
+          <div class="tags"><span>Ed25519 signatures</span><span>SHA-256 Merkle root</span><span>ERC-3643 / 4626 ready</span></div>
+        </article>
+        <article class="engine reveal">
+          <div>
+            <div class="num mono">03 / MATERIALS</div>
+            <h3>Granas Self-Driving Tandem Lab</h3>
+            <p>SIBO Matérn 5/2 Bayesian optimization with HJB thermal-ramp annealing, calibrated for 1.68&nbsp;eV FA₀.₈₃Cs₀.₁₇Pb(I₀.₈₃Br₀.₁₇)₃ over n-TOPCon (20–23% single-junction; 28–33.5% tandem target), wrapped in ETFE + CFRP.</p>
+          </div>
+          <div class="tags"><span>35 U.S.C. § 111(b)</span><span>Claims 4.2–4.6</span><span>SIBO GP + TMM/Mie</span></div>
+        </article>
+        <article class="engine reveal">
+          <div>
+            <div class="num mono">04 / MOLECULES</div>
+            <h3>Power-to-X</h3>
+            <p>Solar and storage coupled to green hydrogen (Granas-H2, PEM) and green ammonia (Granas-GHB) — dispatchable energy you can store for weeks and ship across oceans, controlled by the same kernel.</p>
+          </div>
+          <div class="tags"><span>H₂</span><span>NH₃</span><span>PRIMEngines peaking</span></div>
+        </article>
+        <article class="engine wide reveal">
+          <div>
+            <div class="num mono">05 / CAPITAL</div>
+            <h3>Eureka Quant · Calmar Bayesian Capital Engine</h3>
+            <p>Institutional two-broker separation under PRIMEnergeia LLC: IBKR U29755846 SCHD vault (0% U.S. dividend withholding) plus GBM México SGOV bunker with ATR-adaptive tactical strikes — 72.7% win rate on the Day ORB (VIX ≥ 22) and a W=25 Bayesian night learner gated by cross-market semiconductor and policy-news signals.</p>
+          </div>
+          <div class="tags"><span>IBKR U29755846 LLC</span><span>Bayes W=25 learner</span><span>Dual-broker sync</span><span>Macro &amp; policy radar</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="granas">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Granas · The Scale Path</div>
+        <h2>Built like Lego. <br>Scaled like infrastructure.</h2>
+        <p>One identical 100 MW block — repeated. Each block finances the next. That is how a seed pilot becomes ten gigawatts.</p>
+      </div>
+      <div class="ladder">
+        <div class="rung reveal" style="--fill:0.08">
+          <div class="stage mono">Stage 01 · Pilot</div>
+          <div class="mw">10<small>MW</small></div>
+          <h4>Field proof</h4>
+          <p>Batteries and Granas modules under live control, generating bankable telemetry.</p>
+        </div>
+        <div class="rung reveal" style="--fill:0.25">
+          <div class="stage mono">Stage 02 · Block</div>
+          <div class="mw">100<small>MW</small></div>
+          <h4>The standard unit</h4>
+          <p>Solar + storage sized for an AI campus or an industrial park, firm and behind the meter.</p>
+        </div>
+        <div class="rung reveal" style="--fill:0.5">
+          <div class="stage mono">Stage 03 · Fleet</div>
+          <div class="mw">1<small>GW</small></div>
+          <h4>Repeat &amp; refinance</h4>
+          <p>Ten blocks, one control plane. Proven cash flows fund the next build.</p>
+        </div>
+        <div class="rung reveal" style="--fill:1">
+          <div class="stage mono">Stage 04 · Sovereign</div>
+          <div class="mw">10<small>GW</small></div>
+          <h4>Continental scale</h4>
+          <p>A hundred blocks across Texas and Sonora — electrons and molecules, one kernel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulator">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Plant Simulator · Your site, your numbers</div>
+        <h2>Configure your plant. <br>See PRIMEnergeia vs. today.</h2>
+        <p>Set your grid, solar, storage and electrolysis. The model computes energy, every kilogram — and every molecule — of hydrogen, oxygen and ammonia, and a live frequency-contingency test against a conventional plant.</p>
+      </div>
+      <div class="sim">
+        <form id="sim-form" aria-label="Plant configuration">
+          <div class="field">
+            <label for="iso">Grid / market</label>
+            <select id="iso" name="iso">
+              <option value="ERCOT">ERCOT · West Texas</option>
+              <option value="CENACE">CENACE · Sonora, MX</option>
+              <option value="CAISO">CAISO · California</option>
+              <option value="PJM">PJM · Mid-Atlantic</option>
+            </select>
+          </div>
+          <div class="field"><label for="pv">Solar capacity <output for="pv" id="o-pv">100 MW</output></label><input type="range" id="pv" min="10" max="1000" step="10" value="100"></div>
+          <div class="field"><label for="bess">Battery storage <output for="bess" id="o-bess">200 MWh</output></label><input type="range" id="bess" min="0" max="2000" step="20" value="200"></div>
+          <div class="field"><label for="el">Electrolyzer (PEM) <output for="el" id="o-el">40 MW</output></label><input type="range" id="el" min="0" max="500" step="5" value="40"></div>
+          <div class="field"><label for="nh3">H₂ routed to ammonia <output for="nh3" id="o-nh3">90%</output></label><input type="range" id="nh3" min="0" max="100" step="5" value="90"></div>
+          <div class="field"><label for="ctg">Grid contingency test <output for="ctg" id="o-ctg">−45 MW</output></label><input type="range" id="ctg" min="10" max="200" step="5" value="45"></div>
+          <p class="note">Indicative engineering model. Granas uses its 30% tandem design target (28–33.5% range) and −0.25%/°C thermal coefficient; “Today” uses 21.5% silicon at −0.35%/°C with rule-based dispatch and droop control. All assumptions are listed beneath the results.</p>
+        </form>
+
+        <div class="out" aria-live="polite">
+          <div class="kpis">
+            <div class="kpi"><div class="l">Energy / year</div><div class="v mono" id="k-e">—</div><div class="s" id="k-e-d"></div></div>
+            <div class="kpi"><div class="l">Land required</div><div class="v mono" id="k-land">—</div><div class="s" id="k-land-d"></div></div>
+            <div class="kpi"><div class="l">Revenue / year</div><div class="v mono" id="k-rev">—</div><div class="s" id="k-rev-d"></div></div>
+          </div>
+
+          <div class="eyebrow mono" style="font-size:11px">Molecular output · per year</div>
+          <div class="molecules">
+            <div class="mol"><div class="f">H₂</div><div class="t mono" id="m-h2">—</div><div class="n mono" id="m-h2n">—</div></div>
+            <div class="mol"><div class="f">O₂</div><div class="t mono" id="m-o2">—</div><div class="n mono" id="m-o2n">—</div></div>
+            <div class="mol"><div class="f">NH₃</div><div class="t mono" id="m-nh3">—</div><div class="n mono" id="m-nh3n">—</div></div>
+            <div class="mol"><div class="f">H₂O in</div><div class="t mono" id="m-w">—</div><div class="n mono" id="m-wn">—</div></div>
+          </div>
+
+          <div class="freq">
+            <div class="scope-top" style="margin-bottom:8px"><span class="live mono">CONTINGENCY · FREQUENCY RESPONSE</span><span class="mono" id="f-lbl">—</span></div>
+            <svg id="f-svg" viewBox="0 0 800 170" preserveAspectRatio="none" role="img" aria-label="Frequency after contingency: PRIMEnergeia versus conventional"></svg>
+            <div class="legend"><span><i style="background:#39E6A1"></i>PRIMEnergeia (HJB + Granas)</span><span><i style="background:#FF5A72"></i>Today (droop + rule-based BESS)</span></div>
+          </div>
+
+          <div class="table-wrapper cmp" style="margin-top:22px" tabindex="0" role="region" aria-labelledby="cmp-cap">
+            <table>
+              <caption id="cmp-cap">Head-to-head on client metrics (same site, same nameplate)</caption>
+              <thead><tr><th>Metric</th><th>Today</th><th>PRIMEnergeia</th><th>Δ</th></tr></thead>
+              <tbody id="cmp-body"></tbody>
+            </table>
+          </div>
+          <details style="margin-top:16px" class="note">
+            <summary style="cursor:pointer;color:var(--muted)">Model assumptions</summary>
+            <p style="margin-top:8px">Yield = MW × GHI × 0.86 PR × thermal factor (avg. cell 45 °C). Land = MW ÷ (efficiency × 1 kW/m²) ÷ 0.42 ground-coverage. Electrolysis 52.5 kWh/kg H₂ under HJB load-following vs 55 kWh/kg static. Stoichiometry: 8.94 kg H₂O and 7.94 kg O₂ per kg H₂; 5.63 kg NH₃ and 0.82 kg N₂ per kg H₂ routed (3H₂ + N₂ → 2NH₃), Haber–Bosch + ASU 0.65 kWh/kg NH₃. Molecule counts via Avogadro (6.022×10²³ mol⁻¹). Storage: 330 cycles/yr at 90% round-trip; HJB dispatch captures 100% of the peak spread vs 78% for rule-based. Prices: ISO average × 0.85 solar capture, peak 2.2×, H₂ $4/kg, NH₃ $650/t, fast-frequency $35/kW-yr. Frequency: aggregated swing equation on a 1 GW local area. CO₂ avoided uses ISO grid intensity plus displaced grey H₂ (10 kg/kg) and NH₃ (2.0 t/t). Estimates only; not an offer or guarantee.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="eureka">
+    <div class="wrap tg-wrap">
+      <div class="sec-head reveal" style="margin-bottom:0">
+        <div class="eyebrow">Eureka · The capital engine, in your pocket</div>
+        <h2>Signals that arrive before you ask.</h2>
+        <p>Eureka watches volatility, cross-market sector tape and policy news, then sends exact levels — entry, shield, harvest and exit — to Telegram. Here is a simulated session on Apple (AAPL) using the same message format our live bot sends.</p>
+        <p class="note" style="margin-top:18px">Simulated demonstration with illustrative prices. Not live market data and not investment advice.</p>
+      </div>
+      <div class="phone reveal">
+        <div class="tg-head"><div class="tg-ava" aria-hidden="true">P</div><div><b>Doctor PRIMEnergeia</b><small>bot · online</small></div></div>
+        <div class="tg-log" id="tg-log" role="log" aria-label="Simulated Eureka Telegram messages"></div>
+        <div class="tg-foot"><span class="mono">SIMULATED · AAPL</span><button type="button" id="tg-replay">Replay session</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Proof, not promises</div>
+        <h2>Every claim maps to code you can run.</h2>
+        <p>Our numbers come from reproducible tests in continuous integration — not slides.</p>
+      </div>
+      <div class="proof">
+        <div class="reveal"><div class="v mono gold-text">49/49</div><div class="k">Kernel tests passing in CI, including the Ed25519 PoPS telemetry oracle.</div></div>
+        <div class="reveal"><div class="v mono">0.001014</div><div class="k">Debussche adjoint bias error (α = 0.4950, O(h¹ᐟ²)) — CI pass.</div></div>
+        <div class="reveal"><div class="v mono">28–33.5%</div><div class="k">Granas 2T tandem target · 1.68 eV / n-TOPCon · USPTO § 111(b) drafted.</div></div>
+        <div class="reveal"><div class="v mono">72.7%</div><div class="k">Eureka Day ORB win rate (VIX ≥ 22) · Calmar 75/50/45/35% clips.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tokenization">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">RWA &amp; DePIN Clearinghouse</div>
+        <h2>Three institutional token primitives, backed by verified grid physics.</h2>
+        <p>Structured strictly around compliant B2B settlement and Wyoming LLC SPV cash flows — never speculative retail tokens.</p>
+      </div>
+      <div class="table-wrapper reveal" tabindex="0" role="region" aria-labelledby="tok-cap">
+        <table>
+          <caption id="tok-cap">PRIME grid settlement &amp; token architecture</caption>
+          <thead><tr><th>Primitive</th><th>Backed by</th><th>Pricing oracle</th><th>Legal rail</th></tr></thead>
+          <tbody>
+            <tr><th>HJB-FR</th><td data-label="Backed by">Verified |Δf| arrest &amp; synthetic inertia kW</td><td data-label="Pricing">Spatial shadow price Z = ∇ₓV(x)</td><td data-label="Rail">Closed-loop B2B industrial escrow</td></tr>
+            <tr><th>eMWh</th><td data-label="Backed by">Signed 15-min metered clean generation</td><td data-label="Pricing">CENACE / bilateral PPA strike</td><td data-label="Rail">Burn-on-settlement I-REC accounting</td></tr>
+            <tr><th>RWA-BESS</th><td data-label="Backed by">Cash-flowing C&amp;I BESS SPV hardware yields</td><td data-label="Pricing">SwarmMarketEngine + audited USDC NAV</td><td data-label="Rail">PRIMEnergeia LLC · Reg D 506(c) / Reg S</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="audit">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Reproducible verification</div>
+        <h2>Every claim anchored to live code &amp; out-of-sample runs.</h2>
+      </div>
+      <div class="table-wrapper reveal" tabindex="0" role="region" aria-labelledby="aud-cap">
+        <table>
+          <caption id="aud-cap">December 2026 audit summary across Sovereign repositories</caption>
+          <thead><tr><th>System</th><th>Verification source</th><th>Measured output</th></tr></thead>
+          <tbody>
+            <tr><th>Debussche Adjoint CI</th><td data-label="Source"><code>PRIME-Kernel/scripts/benchmark_adjoint_bias_elimination.py</code></td><td data-label="Output" class="mono">4/4 PyTest · α = 0.4950 · Error = 0.001014</td></tr>
+            <tr><th>PoPS Telemetry Oracle</th><td data-label="Source"><code>PRIME-Kernel/tests/test_telemetry_oracle.py</code></td><td data-label="Output" class="mono">49/49 suite passing · Ed25519 + Merkle</td></tr>
+            <tr><th>Granas Tandem &amp; Claims</th><td data-label="Source"><code>Granas-Sovereign/docs/GRANAS_USPTO_PROVISIONAL_DISCLOSURE_V1_LLC.md</code></td><td data-label="Output" class="mono">Claims 4.2–4.6 · 20-cell Lab #1 protocol</td></tr>
+            <tr><th>Eureka Quant Night/Day</th><td data-label="Source"><code>Eureka-Sovereign/scripts/core/night_learner.py</code></td><td data-label="Output" class="mono">Day ORB 72.7% WR (VIX≥22) · Night W=25 Bayes (78% OOS)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="proof" style="margin-top:48px">
+        <div class="reveal"><div class="v mono">≤&nbsp;10&nbsp;ms</div><div class="k">Fail-to-safe interlock target in hardware-in-the-loop simulation.</div></div>
+        <div class="reveal"><div class="v mono">100&nbsp;MW</div><div class="k">Synthetic CENACE VZA-400 pilot simulation node.</div></div>
+        <div class="reveal"><div class="v mono">4 ISOs</div><div class="k">CENACE · ERCOT · PJM · CAISO dynamics modeled in the kernel.</div></div>
+        <div class="reveal"><div class="v mono">8/8</div><div class="k">Eureka core CI suite green on every push.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="partners">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Who we work with</div>
+        <h2>Three ways to plug into PRIME.</h2>
+      </div>
+      <div class="biz">
+        <article class="reveal">
+          <div class="eyebrow mono">Storage &amp; Utilities</div>
+          <h3>Smarter dispatch for your batteries</h3>
+          <p>License PRIME-Kernel to run your BESS fleet with optimal control and verifiable performance records.</p>
+          <ul><li>Frequency response &amp; arbitrage</li><li>Grid-code compliance support</li><li>Software-only, no hardware swap</li></ul>
+        </article>
+        <article class="reveal">
+          <div class="eyebrow mono">Data Centers &amp; Industry</div>
+          <h3>Firm clean power, by the block</h3>
+          <p>Dedicated 100 MW solar-plus-storage blocks engineered for round-the-clock, behind-the-meter loads.</p>
+          <ul><li>Long-term USD offtake</li><li>Texas &amp; Northern Mexico sites</li><li>Signed, auditable delivery data</li></ul>
+        </article>
+        <article class="reveal">
+          <div class="eyebrow mono">Capital &amp; Strategic</div>
+          <h3>Infrastructure that compounds</h3>
+          <p>Modular, repeatable assets with transparent telemetry — designed for project finance from day one.</p>
+          <ul><li>Non-recourse ready structures</li><li>IP-backed technology moat</li><li>Clear block-by-block roadmap</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal">
+      <div class="eyebrow">Let's build</div>
+      <h2>The grid of the next century <span class="gold-text">starts here.</span></h2>
+      <p>Tell us about your site, your load, or your fleet. We'll reply with a concrete technical path within one week.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="mailto:diego@primenergeia.com?subject=PRIMEnergeia%20%E2%80%94%20Project%20inquiry">diego@primenergeia.com</a>
+        <a class="btn btn-ghost" href="executive-brief.html">Read the executive brief</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><b style="color:var(--ink)">PRIMEnergeia LLC</b> · Wyoming, USA · © 2026</span>
+    <span>Technical simulations use public market/grid datasets until live customer commissioning.</span>
+    <span><a href="showroom.html">Product Showroom</a> · <a href="executive-brief.html">Executive Brief</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress fallback (only where scroll-driven animations are unsupported)
+  if (!CSS.supports('animation-timeline', 'scroll()') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const bar = document.getElementById('progress');
+    addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    }, { passive: true });
+  }
+
+  /* ---------- PLANT SIMULATOR ---------- */
+  const ISO = {
+    ERCOT:  { ghi: 2150, price: 48, co2: 0.37, H: 4.0 },
+    CENACE: { ghi: 2350, price: 62, co2: 0.44, H: 3.5 },
+    CAISO:  { ghi: 2050, price: 42, co2: 0.22, H: 4.5 },
+    PJM:    { ghi: 1500, price: 55, co2: 0.38, H: 5.0 },
+  };
+  const $ = (id) => document.getElementById(id);
+  const NA = 6.022e23;
+  const fmt = (v, d = 0) => v.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+  const sci = (v) => { if (!(v > 0)) return '0'; const e = Math.floor(Math.log10(v)); return `${(v / 10 ** e).toFixed(2)}×10${String(e).replace(/./g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['0123456789-'.indexOf(c)])}`; };
+  const tons = (kg) => kg >= 1e6 ? `${fmt(kg / 1e3)} t` : `${fmt(kg / 1e3, 1)} t`;
+  const money = (v) => v >= 1e9 ? `$${(v / 1e9).toFixed(2)}B` : `$${(v / 1e6).toFixed(1)}M`;
+
+  function plant(cfg, granas) {
+    const g = ISO[cfg.iso];
+    const eff = granas ? 0.30 : 0.215;
+    const tco = granas ? 0.0025 : 0.0035;
+    const thermal = 1 - tco * (45 - 25);
+    const E = cfg.pv * g.ghi * 0.86 * thermal;                 // MWh/yr
+    const landHa = cfg.pv * 1e6 / (eff * 1000) / 0.42 / 1e4;
+    const solarCF = E / (cfg.pv * 8760);
+    const kwhPerKg = granas ? 52.5 : 55.0;
+    const share = cfg.el > 0 ? Math.min(0.9, 1.4 * cfg.el / cfg.pv) : 0;   // solar energy fitting under electrolyzer cap
+    const direct = E * share;
+    const night = cfg.el > 0 ? Math.max(0, Math.min(cfg.bess * 0.9 * 330 * 0.5, cfg.el * 8760 * 0.9 - direct, (E - direct) * 0.5)) : 0;
+    const Eel = direct + night;                                // MWh to electrolysis (BESS-firmed)
+    const h2 = Eel * 1000 / kwhPerKg;                          // kg
+    const o2 = h2 * 7.94, water = h2 * 8.94;
+    const h2nh3 = h2 * cfg.nh3 / 100, h2sold = h2 - h2nh3;
+    const nh3 = h2nh3 * 5.63, n2 = nh3 * 0.8225;
+    const Ehb = nh3 * 0.65 / 1000;                             // MWh
+    const Egrid = Math.max(0, E - Eel - Ehb);
+    const shifted = Math.min(Egrid, cfg.bess * 0.9 * 330);
+    const capture = granas ? 1.0 : 0.78;
+    const revGrid = (Egrid - shifted) * g.price * 0.85 + shifted * g.price * (0.85 + 1.35 * capture);
+    const revAnc = (cfg.bess / 4) * 1000 * 35 * (granas ? 1.0 : 0.55);
+    const rev = revGrid + revAnc + h2sold * 4 + (nh3 / 1000) * 650;
+    const co2 = Egrid * g.co2 + h2sold * 10 / 1000 + (nh3 / 1000) * 2.0; // t
+    return { E, landHa, solarCF, h2, o2, water, nh3, n2, Egrid, rev, co2, h2sold };
+  }
+
+  function freq(cfg, prime) {
+    const g = ISO[cfg.iso], S = 1000, dP = cfg.ctg / S, H = g.H, D = 1.0, R = 0.05, Tg = 6.0;
+    const bessPu = (cfg.bess / 4) / S, tau = prime ? 0.15 : 1.6, gain = prime ? 2.4 : 0.9, dt = 0.02;
+    let f = 0, pg = 0, pb = 0, nadir = 0, rocof = 0; const pts = [];
+    for (let i = 0; i <= 1500; i++) {
+      const t = i * dt, load = t >= 2 ? dP : 0;
+      const target = Math.min(bessPu, Math.max(-bessPu, -gain * f / R * 0.05 + (prime && t >= 2 ? Math.min(bessPu, dP) * 0.6 : 0)));
+      pb += (target - pb) * dt / tau;
+      pg += ((-f / R) - pg) * dt / Tg;
+      const dfdt = (pg + pb - load - D * f) / (2 * H);
+      if (i > 0 && t >= 2 && t < 2.5) rocof = Math.min(rocof, dfdt * 60);
+      f += dfdt * dt;
+      nadir = Math.min(nadir, f);
+      if (i % 5 === 0) pts.push([t, 60 + f * 60]);
+    }
+    return { pts, nadir: 60 + nadir * 60, rocof };
+  }
+
+  function drawFreq(a, b) {
+    const all = a.pts.concat(b.pts).map(p => p[1]);
+    const mn = Math.min(...all, 59.9) - 0.02, mx = 60.02;
+    const x = t => (t / 30) * 800, y = v => 10 + (1 - (v - mn) / (mx - mn)) * 150;
+    const path = pts => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+    $('f-svg').innerHTML = `
+      <line x1="0" x2="800" y1="${y(60)}" y2="${y(60)}" stroke="rgba(226,194,122,.35)" stroke-dasharray="4 6"/>
+      <text x="6" y="${y(60) - 6}" fill="#8E96A8" font-size="11" font-family="JetBrains Mono">60.00 Hz</text>
+      <text x="6" y="${y(mn) - 4}" fill="#8E96A8" font-size="11" font-family="JetBrains Mono">${mn.toFixed(2)}</text>
+      <path d="${path(b.pts)}" fill="none" stroke="#FF5A72" stroke-width="2" stroke-opacity=".85"/>
+      <path d="${path(a.pts)}" fill="none" stroke="#39E6A1" stroke-width="2.6"/>`;
+  }
+
+  function run() {
+    const cfg = { iso: $('iso').value, pv: +$('pv').value, bess: +$('bess').value, el: +$('el').value, nh3: +$('nh3').value, ctg: +$('ctg').value };
+    $('o-pv').textContent = `${cfg.pv} MW`; $('o-bess').textContent = `${cfg.bess} MWh`;
+    $('o-el').textContent = `${cfg.el} MW`; $('o-nh3').textContent = `${cfg.nh3}%`; $('o-ctg').textContent = `−${cfg.ctg} MW`;
+    const P = plant(cfg, true), T = plant(cfg, false);
+    const fP = freq(cfg, true), fT = freq(cfg, false);
+    const pct = (a, b) => b > 0 ? ((a / b - 1) * 100) : 0;
+    $('k-e').textContent = `${fmt(P.E / 1000, 1)} GWh`; $('k-e-d').textContent = `${pct(P.E, T.E) >= 0 ? '+' : ''}${pct(P.E, T.E).toFixed(1)}% vs today`;
+    $('k-land').textContent = `${fmt(P.landHa)} ha`; $('k-land-d').textContent = `${fmt(T.landHa - P.landHa)} ha less (${pct(P.landHa, T.landHa).toFixed(0)}%)`;
+    $('k-rev').textContent = money(P.rev); $('k-rev-d').textContent = `+${money(P.rev - T.rev)} vs today`;
+    const molN = (kg, M) => `${sci(kg * 1000 / M * NA)} molecules`;
+    $('m-h2').textContent = tons(P.h2); $('m-h2n').textContent = molN(P.h2, 2.016);
+    $('m-o2').textContent = tons(P.o2); $('m-o2n').textContent = molN(P.o2, 31.998);
+    $('m-nh3').textContent = tons(P.nh3); $('m-nh3n').textContent = molN(P.nh3, 17.031);
+    $('m-w').textContent = `${fmt(P.water / 1000)} m³`; $('m-wn').textContent = molN(P.water, 18.015);
+    drawFreq(fP, fT);
+    $('f-lbl').textContent = `nadir ${fP.nadir.toFixed(3)} vs ${fT.nadir.toFixed(3)} Hz`;
+    const rows = [
+      ['Annual energy', `${fmt(T.E / 1000, 1)} GWh`, `${fmt(P.E / 1000, 1)} GWh`, pct(P.E, T.E), true],
+      ['Land footprint', `${fmt(T.landHa)} ha`, `${fmt(P.landHa)} ha`, pct(P.landHa, T.landHa), false],
+      ['Frequency dip after contingency', `${(60 - fT.nadir).toFixed(3)} Hz`, `${(60 - fP.nadir).toFixed(3)} Hz`, ((60 - fP.nadir) / (60 - fT.nadir) - 1) * 100, false],
+      ['Rate of change (RoCoF)', `${Math.abs(fT.rocof).toFixed(3)} Hz/s`, `${Math.abs(fP.rocof).toFixed(3)} Hz/s`, pct(Math.abs(fP.rocof), Math.abs(fT.rocof)), false],
+      ['Hydrogen produced', tons(T.h2), tons(P.h2), pct(P.h2, T.h2), true],
+      ['Oxygen co-product', tons(T.o2), tons(P.o2), pct(P.o2, T.o2), true],
+      ['Green ammonia', tons(T.nh3), tons(P.nh3), pct(P.nh3, T.nh3), true],
+      ['Nitrogen fixed from air', tons(T.n2), tons(P.n2), pct(P.n2, T.n2), true],
+      ['Grid export', `${fmt(T.Egrid / 1000, 1)} GWh`, `${fmt(P.Egrid / 1000, 1)} GWh`, pct(P.Egrid, T.Egrid), true],
+      ['Revenue / year', money(T.rev), money(P.rev), pct(P.rev, T.rev), true],
+      ['CO₂ avoided / year', `${fmt(T.co2)} t`, `${fmt(P.co2)} t`, pct(P.co2, T.co2), true],
+    ];
+    $('cmp-body').innerHTML = rows.map(([m, a, b, d, upGood]) => {
+      const good = upGood ? d >= 0 : d <= 0;
+      return `<tr><th>${m}</th><td data-label="Today" class="mono">${a}</td><td data-label="PRIMEnergeia" class="mono">${b}</td><td data-label="Δ" class="mono ${good ? 'up' : 'dn'}">${d >= 0 ? '+' : ''}${d.toFixed(1)}%</td></tr>`;
+    }).join('');
+  }
+  document.getElementById('sim-form').addEventListener('input', run);
+  run();
+
+  /* ---------- EUREKA TELEGRAM DEMO (SIMULATED AAPL) ---------- */
+  const MSGS = [
+    ['08:30', '☀️ <b>APERTURA · AAPL</b>\nVIX previo 22.6 ≥ 22 → Día ORB ARMADO\nRadar: Semis −0.4% · Noticias neutral'],
+    ['08:45', '📐 <b>NIVELES 15m ORB LISTOS</b>\nCompra <b>AAPL</b> si rompe &gt; <b>$252.40</b>\nRango restante del día: 3.1%'],
+    ['08:52', '🎯 <b>ENTRY AHORA · AAPL · CLIP 75%</b>\nPrecio: <b>$252.48</b>\n🛑 Stop inicial: <b>$249.70</b>\n🛡️ Escudo ORB en <b>$254.00</b>\n💰 Cosecha 50% en <b>$256.90</b>'],
+    ['09:20', '🛡️ <b>ESCUDO ORB ACTIVADO</b>\nPrecio: <b>$254.10</b> · Stop sube a $251.90 (soporte del breakout)'],
+    ['09:47', '🟢 <b>PISO EN GANANCIA ASEGURADA</b>\nPrecio: <b>$255.30</b> · Stop $253.20 (+0.3% neto)'],
+    ['10:18', '💰 <b>VENDE 50% AHORA EN IMPULSO</b>\nPrecio: <b>$256.95</b> (+1.8%)\n50% restante con trail 2.5% en <b>$255.10</b>'],
+    ['me', 'Vendido 50% @ 256.95 ✅'],
+    ['11:06', '🔔 <b>SALIR AHORA · CHANDELIER RUNNER</b>\nPrecio: <b>$255.12</b> · Pico $257.60\nResultado mezclado: <b>+1.4%</b> → regresa a SGOV'],
+    ['14:45', '🛡️ <b>ORDEN 14:45 · QUÉDATE EN SGOV</b>\nSin ventaja nocturna · Duermes en T-Bills'],
+  ];
+  let tgTimers = [];
+  function playTg() {
+    tgTimers.forEach(clearTimeout); tgTimers = [];
+    const log = $('tg-log'); log.textContent = '';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    MSGS.forEach(([t, html], i) => {
+      tgTimers.push(setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'msg' + (t === 'me' ? ' me' : '');
+        el.innerHTML = `${html}<time>${t === 'me' ? '10:19' : t}</time>`;
+        log.appendChild(el);
+        log.scrollTop = log.scrollHeight;
+      }, reduce ? 0 : 400 + i * 1500));
+    });
+  }
+  $('tg-replay').addEventListener('click', playTg);
+  new IntersectionObserver((entries, obs) => {
+    if (entries.some(e => e.isIntersecting)) { playTg(); obs.disconnect(); }
+  }, { threshold: 0.3 }).observe($('tg-log'));
+</script>
+</body>
 </html>

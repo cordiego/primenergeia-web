@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>PRIMEnergeia LLC — Executive Brief (Dec 2026)</title>
+  <meta name="description" content="PRIMEnergeia LLC (Wyoming, USA) — Executive Technical Brief: HJB Optimal Grid Control, Ed25519 PoPS Settlement, Granas Tandem Photovoltaics & Quantitative Capital Engine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #05070D;
+      --panel: #0B101C;
+      --panel-alt: #101728;
+      --border: rgba(212, 175, 55, 0.25);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text: #F2F5FA;
+      --muted: #8B99B4;
+      --gold: #E6C782;
+      --green: #2EE59D;
+      --cyan: #38BDF8;
+      --in-oklab: ;
+    }
+    @supports (background: linear-gradient(in oklab, #000, #fff)) {
+      :root { --in-oklab: in oklab; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.68;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .container { max-width: 960px; margin: 0 auto; padding: 28px 24px 56px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 32px;
+    }
+    nav a { color: var(--gold); text-decoration: none; font-size: 13px; font-weight: 700; }
+    h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+    h1 span { color: var(--gold); }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+    .card {
+      background: linear-gradient(to bottom var(--in-oklab), rgba(16, 23, 40, 0.92), rgba(11, 16, 28, 0.96));
+      border: 1px solid var(--border-soft);
+      border-radius: 14px; padding: 22px; margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 6px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .card.gold {
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.34), 0 8px 22px rgba(212, 175, 55, 0.07), inset 0 1px 0 rgba(230, 199, 130, 0.14);
+    }
+    h2 { font-size: 17px; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+    p, li { font-size: 14.5px; color: #D4DCEB; margin-bottom: 8px; }
+    ul { padding-left: 20px; }
+    .table-wrapper { overflow: auto; container-type: inline-size; border: 1px solid var(--border-soft); border-radius: 10px; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-soft); text-align: left; }
+    th { background: var(--panel-alt); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">← Back to PRIMEnergeia Flagship</a>
+      <span class="mono" style="font-size:12px;color:var(--muted)">PRIMEnergeia LLC · Wyoming, USA</span>
+      <a href="http://127.0.0.1:8788">Open Live Expo Booth →</a>
+    </nav>
+
+    <h1>Executive Technical Brief · <span>Q1 2027 Commercial &amp; IP Stack</span></h1>
+    <div class="meta">Entity: PRIMEnergeia LLC (Wyoming, USA) · Founder: Diego Córdoba Urrutia · Contact: diego@primenergeia.com</div>
+
+    <div class="card gold">
+      <h2>1 · Core Thesis</h2>
+      <p><strong>PRIMEnergeia LLC</strong> translates continuous-time stochastic optimal control (Hamilton-Jacobi-Bellman equations under Debussche 2026 Location Uncertainty) into commercial software for C&amp;I BESS dispatch, hardware-in-the-loop grid stabilization, tamper-evident energy settlement (<code>PoPS</code>), and self-driving tandem solar fabrication (Granas™).</p>
+    </div>
+
+    <div class="card">
+      <h2>2 · Verified Quantitative Milestones (December 2026 Audit)</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Domain</th><th>Benchmark / Artifact</th><th>Audited Outcome</th></tr></thead>
+          <tbody>
+            <tr><td><strong>PRIME-Kernel</strong></td><td><code>benchmark_adjoint_bias_elimination.py</code></td><td class="mono" style="color:var(--green)">α = 0.4950 · Error 0.001014 · 49/49 PyTest Passed</td></tr>
+            <tr><td><strong>PoPS Oracle</strong></td><td><code>prime_kernel/telemetry_oracle.py</code></td><td class="mono" style="color:var(--cyan)">Ed25519 Signed Receipts + SHA-256 Merkle Proofs</td></tr>
+            <tr><td><strong>CENACE Pilot</strong></td><td><code>docs/CENACE_VZA400_Pilot_Pitch.md</code></td><td class="mono">Synthetic 100 MW VZA-400 Sim · ≤10ms Fail-Safe</td></tr>
+            <tr><td><strong>Granas IP</strong></td><td><code>GRANAS_USPTO_PROVISIONAL_DISCLOSURE_V1_LLC.md</code></td><td class="mono">20–23% SJ (1.68 eV) · 28–33.5% 2T Perovskite/n-TOPCon</td></tr>
+            <tr><td><strong>Eureka Quant</strong></td><td><code>scripts/core/night_learner.py</code> &amp; <code>portfolio_book.py</code></td><td class="mono">Day ORB 72.7% WR (VIX≥22) · Calmar 75/50/45/35% Clips</td></tr>
+            <tr><td><strong>B2B Pipeline</strong></td><td><code>docs/REVENUE_LAUNCH_AB_NOV2026.md</code></td><td class="mono">30 Customized PDF Drafts (Jan 5–7) + 25 SAT Dec Drafts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3 · Commercialization Roadmap (2027)</h2>
+      <ul>
+        <li><strong>Q1 2027 (Cashflow Wedge):</strong> Deploy software optimization &amp; Código de Red / BESS dispatch contracts across target C&amp;I EPCs and Suministradores Calificados in Mexico while launching live institutional custody via IBKR U29755846.</li>
+        <li><strong>Q2 2027 (On-Chain Audit Layer):</strong> Anchor daily <code>TelemetryOracleSigner</code> Merkle roots on Base L2 for verifiable industrial stabilization records.</li>
+        <li><strong>Q3–Q4 2027 (SPV Expansion &amp; USPTO Filing):</strong> File utility conversion from Granas Provisional Disclosure and structure Reg D 506(c) / Reg S BESS hardware yield vehicles.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
