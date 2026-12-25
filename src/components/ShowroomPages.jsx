@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowRight,
   Building2,
@@ -28,6 +28,7 @@ import {
   FiscalSatLiveEngine,
   EurekaMechanicsChart,
 } from './ProductMechanics';
+import ProductArchitectureExplorer, { TierBadge } from './ProductArchitectureExplorer';
 
 /* ==========================================================================
    1. HOME OVERVIEW SHOWROOM (#/)
@@ -41,66 +42,67 @@ export function HomeOverview({ lang, onOpenOrder }) {
           <div>
             <div className="eyebrow">
               <Building2 size={14} aria-hidden="true" />
-              PRIMEnergeia LLC (Wyoming, USA) · Institutional Technology Showroom
+              PRIMEnergeia LLC (Wyoming, USA) · Precision Industrial &amp; Quantitative Architecture
             </div>
-            <h1 className="hero-title">
+            <h1 className="hero-title" tabIndex={-1}>
               {es
-                ? 'Ingeniería Determinística con Mecánica Verificable: Fiscal, Redes HJB, Capital y Materiales O₂.'
-                : 'Deterministic Engineering With Live Verifiable Mechanics: Tax, HJB Grids, Quant & O₂ Materials.'}
+                ? 'Ingeniería Industrial Verificable: Celda Granas (e-NRR), VZA-400, PG-MoSA-BC y Eureka Quant.'
+                : 'Verifiable Industrial Engineering: Granas Cell (e-NRR), VZA-400, PG-MoSA-BC & Eureka Quant.'}
             </h1>
             <p className="hero-sub">
               {es
-                ? 'Diseñado para superar escrutinio institucional de fondos y socios directivos. Inspecciona la mecánica real de cada producto en vivo, descarga dictámenes auditables y contrata directamente vía PRIMEnergeia LLC (tesorería Mercury Bank).'
-                : 'Built to pass institutional hedge-fund and managing-partner diligence. Inspect live product mechanics directly in your browser, download verifiable briefs, and contract through PRIMEnergeia LLC (Mercury Treasury).'}
+                ? 'Arquitectura de 3 niveles con atribución estricta [VALIDATED], [SIMULATED] y [TARGET]. Cero vaporware, cero logotipos sin contrato firmado y retención íntegra de documentos STRICTLY CONFIDENTIAL bajo NDA.'
+                : '3-level clickable product architecture with strict [VALIDATED], [SIMULATED], and [TARGET] evidence tags. Zero vaporware, zero unverified customer logos, and strict NDA gating on STRICTLY CONFIDENTIAL specs.'}
             </p>
             <div className="cta-row">
-              <a className="btn btn-gold" href="#/fiscal-sat">
-                {es ? 'Probar PRIME-FiscalSAT™ en Vivo' : 'Run Live PRIME-FiscalSAT™'}
+              <a className="btn btn-gold" href="#arch-explorer-heading">
+                {es ? 'Explorar Arquitectura (3 Niveles)' : 'Explore 3-Level Architecture'}
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
               <a className="btn btn-outline" href="#/granas-materials">
-                {es ? 'Ver Panel Granas O₂ (60 FPS)' : 'Inspect Granas O₂ Panel'}
+                {es ? 'Celda Granas & PG-MoSA-BC' : 'Granas Cell & PG-MoSA-BC'}
               </a>
-              <button
-                type="button"
-                className="btn btn-outline"
-                onClick={() =>
-                  onOpenOrder({ product: 'PRIME-FiscalSAT™ · Piloto de Validación 24h ($0 USD)' })
-                }
-              >
-                {es ? 'Contratar / Piloto ($0)' : 'Book Pilot ($0)'}
-              </button>
+              <a className="btn btn-outline" href="#/eureka-quant">
+                {es ? 'Consola Eureka Quant' : 'Eureka Quant Showcase'}
+              </a>
             </div>
           </div>
 
           <div className="kpi-stack">
             <div className="kpi-box">
-              <div className="kpi-val">100%</div>
+              <div className="kpi-val">58.4% FE</div>
               <div className="kpi-lbl">
-                {es ? 'XMLs CFDI 4.0 auditados (cero muestreo)' : 'CFDI 4.0 XMLs audited (zero sampling)'}
+                {es ? 'NH₃ a 50 bar · H₂ suprimido ' : 'NH₃ at 50 bar · H₂ suppressed '}
+                <TierBadge tier="SIMULATED" method="DFT+MK" lang={lang} />
               </div>
             </div>
             <div className="kpi-box">
               <div className="kpi-val">&lt;100 µs</div>
               <div className="kpi-lbl">
-                {es ? 'Solver continuo HJB FOC para BESS/SEN' : 'Continuous HJB FOC control latency'}
+                {es ? 'Solver continuo HJB FOC ' : 'Continuous HJB FOC step '}
+                <TierBadge tier="SIMULATED" method="Riccati" lang={lang} />
               </div>
             </div>
             <div className="kpi-box">
-              <div className="kpi-val">2.78</div>
+              <div className="kpi-val">+66.80%</div>
               <div className="kpi-lbl">
-                {es ? 'Sharpe OHLC verificado (Kill-Zone Intradía)' : 'OHLC Verified Sharpe (Kill-Zone Intraday)'}
+                {es ? 'Walk-Forward 147d (Sharpe 2.30) ' : '147d Walk-Forward (2.30 Sharpe) '}
+                <TierBadge tier="SIMULATED" method="OHLC" lang={lang} />
               </div>
             </div>
             <div className="kpi-box">
-              <div className="kpi-val">US LLC</div>
+              <div className="kpi-val">73 / 73</div>
               <div className="kpi-lbl">
-                {es ? 'Wyoming · Mercury Bank & IBKR Custody' : 'Wyoming · Mercury Treasury & IBKR Custody'}
+                {es ? 'Suite Pytest + Ledger SHA-256 ' : 'Pytest Suite + SHA-256 Ledger '}
+                <TierBadge tier="VALIDATED" method="CI/Audit" lang={lang} />
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Primary 4-Category, 3-Level Clickable Product Architecture */}
+      <ProductArchitectureExplorer lang={lang} onOpenOrder={onOpenOrder} />
 
       {/* Institutional Validation & Proof-of-Work (Zero Fake Reviews — 100% Verifiable) */}
       <div className="sec-head" style={{ marginBlockStart: '1.5rem' }}>
@@ -147,74 +149,57 @@ export function HomeOverview({ lang, onOpenOrder }) {
       <div className="proof-grid">
         <article className="sbu-card">
           <div>
-            <div className="sbu-badge-row"><span className="pill-emerald">LIVE SAVE · NOV 2026</span></div>
-            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'Compuerta VIX Verificada' : 'Verified VIX Kill-Gate Save'}</h3>
+            <div className="sbu-badge-row"><span className="pill-emerald">[VALIDATED · LIVE LOG]</span></div>
+            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'Compuerta VIX Nov 2026' : 'Nov 2026 VIX Kill-Gate Save'}</h3>
             <p>
               {es
-                ? 'Del 21 al 26 nov (VIX 26.8–35.9), el bloqueo determinístico mantuvo $0 en riesgo alcista apalancado mientras SNXX cayó -43.2%.'
-                : 'During Nov 21–26 (VIX 26.8–35.9), our deterministic Kill-Gate held $0 long leveraged risk while SNXX fell -43.2%.'}
+                ? 'Del 21 al 26 nov (VIX 26.8–35.9 [VALIDATED: CBOE]), el bloqueo determinístico mantuvo $0 en riesgo alcista 2x mientras SNXX cayó -43.2% [VALIDATED: OHLC].'
+                : 'During Nov 21–26 (VIX 26.8–35.9 [VALIDATED: CBOE]), the deterministic Kill-Gate held $0 long 2x risk while SNXX fell -43.2% [VALIDATED: OHLC].'}
             </p>
           </div>
         </article>
 
         <article className="sbu-card">
           <div>
-            <div className="sbu-badge-row"><span className="pill-gold">249-DAY OHLC AUDIT</span></div>
-            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'Backtest Sin Lookahead' : 'Zero-Lookahead OHLC Audit'}</h3>
+            <div className="sbu-badge-row"><span className="pill-gold">[SIMULATED · DFT+MK]</span></div>
+            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'Supresión HER (H₂) por Diseño' : 'HER (H₂) Suppressed by Design'}</h3>
             <p>
               {es
-                ? 'VIX rezagado T-1, gaps overnight reales y comisiones 0.58% RT: SNDQ intradía Sharpe 2.78 (-0.65% MaxDD); SNDK 1x Sharpe 1.18.'
-                : 'T-1 lagged VIX, real overnight gaps & 0.58% RT fees: SNDQ intraday 2.78 Sharpe (-0.65% MaxDD); SNDK 1x 1.18 Sharpe.'}
+                ? 'PG-MoSA-BC impone ΔG_H* = +0.45 eV [SIMULATED: DFT] frente a ΔG_N₂* = −0.65 eV para sintetizar NH₃ (FE 58.4% [SIMULATED]); 0 filas GC húmedas de H₂ registradas aún [TARGET].'
+                : 'PG-MoSA-BC enforces ΔG_H* = +0.45 eV [SIMULATED: DFT] vs. ΔG_N₂* = −0.65 eV for NH₃ synthesis (58.4% FE [SIMULATED]); 0 wet-lab H₂ GC rows logged yet [TARGET].'}
             </p>
           </div>
         </article>
 
         <article className="sbu-card">
           <div>
-            <div className="sbu-badge-row"><span className="pill-slate">STATUTORY SPEC</span></div>
-            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'Alineación Legal Exacta' : 'Direct Statutory Alignment'}</h3>
+            <div className="sbu-badge-row"><span className="pill-slate">[CONFIDENTIAL — HELD]</span></div>
+            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'Compuerta de Confidencialidad' : 'Strict Confidentiality Gate'}</h3>
             <p>
               {es
-                ? 'Reglas determinísticas codificadas sobre Art. 27 Fracc. III LISR, Art. 5 LIVA, Art. 78 LISR y CRE RES/550/2021 (<100 µs HJB).'
-                : 'Deterministic Python rules mapped directly to Mexican Art. 27 LISR, Art. 5 LIVA, Art. 78 LISR & CRE RES/550/2021.'}
+                ? 'Las cifras propietarias en 2026-PG-VZA-400-TECH-CLAIMS (STRICTLY CONFIDENTIAL) permanecen retenidas bajo NDA. Fast-shed (<100 ms) se clasifica estrictamente como [TARGET].'
+                : 'Proprietary metrics in 2026-PG-VZA-400-TECH-CLAIMS (STRICTLY CONFIDENTIAL) remain withheld under NDA. Fast-shed (<100 ms) is tiered strictly as [TARGET].'}
             </p>
           </div>
         </article>
 
         <article className="sbu-card featured">
           <div>
-            <div className="sbu-badge-row"><span className="pill-gold">VERIFY BEFORE YOU PAY</span></div>
-            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'Garantía Piloto 24h ($0)' : '24h Free Pilot Guarantee'}</h3>
+            <div className="sbu-badge-row"><span className="pill-gold">[TARGET · CONDITIONAL O₂]</span></div>
+            <h3 style={{ fontSize: '1.02rem' }}>{es ? 'O₂ Anódico Condicional' : 'Conditional Anodic O₂'}</h3>
             <p>
               {es
-                ? 'Prueba el motor sobre 1 RFC o 1 CSV anonimizado antes de pagar un centavo. Cero confianza ciega; validación directa sobre tus propios datos.'
-                : 'Verify outputs on 1 anonymized RFC or plant CSV in 24h before settling a single dollar via Mercury Bank.'}
+                ? 'La evolución de O₂ (2H₂O → O₂ + 4H⁺ + 4e⁻) aplica únicamente si el cátodo se acopla a un ánodo acuoso oxidante de agua (OER); etiquetado como condicional [TARGET].'
+                : 'O₂ evolution (2H₂O → O₂ + 4H⁺ + 4e⁻) applies strictly when paired with an aqueous water-oxidation (OER) anode; labeled conditional [TARGET].'}
             </p>
           </div>
         </article>
       </div>
 
-      {/* Featured Interactive Showcase Preview: Granas O2 Panel Art-Meets-Physics */}
-      <div className="sec-head">
-        <div>
-          <div className="eyebrow">{es ? 'Mecánica Interactiva en Tiempo Real' : 'Real-Time Interactive Product Mechanics'}</div>
-          <h2>{es ? 'Arte + Física Operativa: Panel Fotoelectroquímico Granas (Emisión O₂)' : 'Art Meets Physics: Granas O₂-Evolving Tandem Panel'}</h2>
-          <p>
-            {es
-              ? 'Una muestra del nivel de detalle técnico disponible en cada división. Mueve irradiancia, temperatura Arrhenius y barrera PIB para observar la evolución anódica de oxígeno en tiempo real.'
-              : 'A live preview of the interactive engineering depth across our catalog. Adjust solar irradiance, Arrhenius temperature, and PIB barrier to observe real-time anodic oxygen evolution.'}
-          </p>
-        </div>
-        <a className="btn btn-outline btn-sm" href="#/granas-materials">
-          {es ? 'Ir a SBU 2 & 3 →' : 'Open SBU 2 & 3 →'}
-        </a>
-      </div>
-      <GranasOxygenPanelCanvas lang={lang} />
-
       {/* Product Showroom Cards */}
       <div className="sec-head">
         <div>
-          <div className="eyebrow">{es ? 'Catálogo Activo · Click-to-Buy' : 'Active Product Catalog · Click-to-Buy'}</div>
+          <div className="eyebrow">{es ? 'Catálogo Comercial & Técnico' : 'Commercial & Technical Catalog'}</div>
           <h2>{es ? 'Showroom de Soluciones por SBU' : 'SBU Product Showroom'}</h2>
         </div>
       </div>
@@ -224,13 +209,13 @@ export function HomeOverview({ lang, onOpenOrder }) {
           <div>
             <div className="sbu-badge-row">
               <span className="pill-gold">SBU 5 · COMMERCIAL LIVE</span>
-              <span style={{ color: 'var(--emerald)' }}>● CIERRE 2026</span>
+              <span style={{ color: 'var(--emerald)' }}>● 100% XML [VALIDATED]</span>
             </div>
             <h3>PRIME-FiscalSAT™</h3>
             <p>
               {es
-                ? 'Auditoría determinística CFDI 4.0 ↔ Bancos con demo ejecutable en navegador, alertas Art. 27 LISR, Art. 5 LIVA y CUCA/CUFIN en 48 h.'
-                : 'Deterministic CFDI 4.0 ↔ Bank reconciliation with live browser audit demo, Art. 27 LISR, Art. 5 LIVA & CUCA/CUFIN in 48h.'}
+                ? 'Auditoría determinística CFDI 4.0 ↔ Bancos con demo ejecutable en navegador, alertas Art. 27 LISR, Art. 5 LIVA y CUCA/CUFIN en 48 h [TARGET: SLA].'
+                : 'Deterministic CFDI 4.0 ↔ Bank reconciliation with live browser audit demo, Art. 27 LISR, Art. 5 LIVA & CUCA/CUFIN in 48h [TARGET: SLA].'}
             </p>
           </div>
           <div className="card-foot">
@@ -244,20 +229,20 @@ export function HomeOverview({ lang, onOpenOrder }) {
         <article className="sbu-card">
           <div>
             <div className="sbu-badge-row">
-              <span className="pill-slate">SBU 1 · GRID &amp; BESS</span>
-              <span className="pill-emerald">HJB &lt;100 µs</span>
+              <span className="pill-slate">SBU 1 · VZA-400 &amp; BESS</span>
+              <span className="pill-emerald">HJB &lt;100 µs [SIMULATED]</span>
             </div>
-            <h3>PRIME-Swarm™ &amp; CodigoRed™</h3>
+            <h3>VZA-400 Edge Node &amp; Swarm™</h3>
             <p>
               {es
-                ? 'Simulador interactivo de inyección de falla (-0.18 Hz) comparando HJB continuo vs. PID, más suite completa CFE GDMTH & ERCOT.'
-                : 'Live -0.18 Hz fault-injection visualizer comparing continuous HJB vs. legacy PID, plus CFE GDMTH & ERCOT BESS financial suite.'}
+                ? 'Corte interactivo del nodo VZA-400 (HJB <100 µs [SIMULATED], fast-shed <100 ms [TARGET]) y simulador de falla (-0.18 Hz) sobre trazas públicas.'
+                : 'Interactive VZA-400 cutaway (HJB <100 µs [SIMULATED], fast-shed <100 ms [TARGET]) and -0.18 Hz fault simulator on public frequency traces.'}
             </p>
           </div>
           <div className="card-foot">
             <span className="price-tag">$850 → $2,500 USD</span>
             <a className="btn btn-outline btn-sm" href="#/energy-grid">
-              {es ? 'Abrir Mecánica →' : 'Open Mechanics →'}
+              {es ? 'Abrir Corte →' : 'Open Cutaway →'}
             </a>
           </div>
         </article>
@@ -265,20 +250,20 @@ export function HomeOverview({ lang, onOpenOrder }) {
         <article className="sbu-card">
           <div>
             <div className="sbu-badge-row">
-              <span className="pill-slate">SBU 4 · IBKR CUSTODY</span>
-              <span className="pill-gold">1x SPOT + SGOV</span>
+              <span className="pill-slate">SBU 4 · QUANT SBU</span>
+              <span className="pill-gold">SHA-256 [VALIDATED]</span>
             </div>
             <h3>Eureka Sovereign™</h3>
             <p>
               {es
-                ? 'Motor cuantitativo VIX con trinquete a T-Bills (SGOV). Custodia IBKR (1x Spot SNDK & SGOV) + investigación OHLC documentada de cobertura intradía.'
-                : 'VIX-gated systematic engine with T-Bill profit ratchet. IBKR custody (1x Spot SNDK & SGOV) + documented OHLC intraday hedge research.'}
+                ? 'Consola en vivo del bot pre-cierre (VIX + radar 48h + router W=25: +66.80% 147d [SIMULATED: OHLC]) y ledger inmutable pre-cierre [VALIDATED].'
+                : 'Live pre-close bot console (VIX + 48h radar + W=25 router: +66.80% 147d [SIMULATED: OHLC]) and immutable pre-close ledger [VALIDATED].'}
             </p>
           </div>
           <div className="card-foot">
             <span className="price-tag">{es ? 'Propietario / DDQ' : 'Proprietary / DDQ'}</span>
             <a className="btn btn-outline btn-sm" href="#/eureka-quant">
-              {es ? 'Ver Backtest →' : 'Inspect Research →'}
+              {es ? 'Ver Bot en Vivo →' : 'Live Bot Showcase →'}
             </a>
           </div>
         </article>
@@ -479,7 +464,7 @@ export function FiscalSatPage({ lang, onOpenOrder }) {
 }
 
 /* ==========================================================================
-   3. ENERGY, BESS & GRID CONTROL SHOWROOM (#/energy-grid)
+   3. ENERGY, BESS & VZA-400 EDGE NODE SHOWROOM (#/energy-grid)
    ========================================================================== */
 export function EnergyGridPage({ lang, onOpenOrder }) {
   const es = lang === 'es';
@@ -490,23 +475,23 @@ export function EnergyGridPage({ lang, onOpenOrder }) {
           <div>
             <div className="eyebrow">
               <Zap size={14} aria-hidden="true" />
-              SBU 1 · Continuous HJB Control &amp; Industrial BESS
+              SBU 1 · VZA-400 Edge Node &amp; Continuous HJB Control
             </div>
-            <h1 className="hero-title">
+            <h1 className="hero-title" tabIndex={-1}>
               {es
-                ? 'Control Óptimo HJB Continuo (<100 µs) & Código de Red 2.0.'
-                : 'Continuous HJB Optimal Control (<100 µs) & Grid Code 2.0.'}
+                ? 'Nodo VZA-400: Modulación HJB (<100 µs [SIMULATED]) & Fast-Shed (<100 ms [TARGET]).'
+                : 'VZA-400 Edge Node: HJB Modulation (<100 µs [SIMULATED]) & Fast-Shed (<100 ms [TARGET]).'}
             </h1>
             <p className="hero-sub">
               {es
-                ? 'Haz clic en "Inyectar Falla de Red (-0.18 Hz)" en el simulador en vivo para comparar el amortiguamiento crítico de nuestro solver HJB continuo frente a un controlador PID tradicional.'
-                : 'Click "Inject -0.18 Hz Grid Fault" in the live visualizer to inspect critically damped continuous HJB FOC stabilization against a legacy underdamped PID baseline.'}
+                ? 'Gemelo digital sobre trazas públicas de frecuencia (36/36 tests CI en verde [VALIDATED]). Cero despliegues comerciales declarados y retención estricta de parámetros propietarios en 2026-PG-VZA-400-TECH-CLAIMS bajo NDA.'
+                : 'Digital twin evaluated on public ISO frequency disturbance traces (36/36 CI checks green [VALIDATED]). Zero commercial utility deployments claimed; proprietary 2026-PG-VZA-400-TECH-CLAIMS parameters withheld under NDA.'}
             </p>
             <div className="cta-row">
               <button
                 type="button"
                 className="btn btn-gold"
-                onClick={() => onOpenOrder({ product: 'PRIME-Swarm™ · Control Óptimo HJB BESS ($2,500 USD / Sprint)' })}
+                onClick={() => onOpenOrder({ product: 'VZA-400 Edge Node / PRIME-Swarm™ · Control Óptimo HJB ($2,500 USD / Sprint)' })}
               >
                 {es ? 'Contratar Sprint HJB ($2,500 USD)' : 'Book HJB Sprint ($2,500 USD)'}
               </button>
@@ -524,7 +509,13 @@ export function EnergyGridPage({ lang, onOpenOrder }) {
         </div>
       </section>
 
-      <div className="card-grid-2">
+      <ProductArchitectureExplorer
+        lang={lang}
+        initialCategoryId="vza-400-node"
+        onOpenOrder={onOpenOrder}
+      />
+
+      <div className="card-grid-2" style={{ marginBlockStart: '1.75rem' }}>
         {ENERGY_PRODUCTS.map((p) => (
           <article key={p.id} className="sbu-card">
             <div>
@@ -543,17 +534,6 @@ export function EnergyGridPage({ lang, onOpenOrder }) {
             </div>
           </article>
         ))}
-      </div>
-
-      <div className="sec-head">
-        <div>
-          <div className="eyebrow">{es ? 'Arquitectura del Núcleo' : 'Core Architecture'}</div>
-          <h2>{es ? 'Topología de Control PRIME-Kernel' : 'PRIME-Kernel System Topology'}</h2>
-        </div>
-      </div>
-      <div className="card-grid-2">
-        <figure className="media-frame"><img src="/prime_grid_asset.png" alt="PRIME Grid HJB Stabilization" loading="lazy" /></figure>
-        <figure className="media-frame"><img src="/architecture.png" alt="PRIMEnergeia Full Architecture" loading="lazy" /></figure>
       </div>
     </div>
   );
@@ -606,19 +586,19 @@ export function EurekaQuantPage({ lang, onOpenOrder }) {
               <TrendingUp size={14} aria-hidden="true" />
               SBU 4 · PRIMEnergeia LLC · Interactive Brokers Custody
             </div>
-            <h1 className="hero-title">Eureka Sovereign™</h1>
+            <h1 className="hero-title" tabIndex={-1}>Eureka Sovereign™ (Quant SBU)</h1>
             <p className="hero-sub">
               {es
-                ? 'Arquitectura cuantitativa gobernada por régimen CBOE VIX, validación biométrica y trinquete permanente a T-Bills (SGOV). Divulgación estricta: nuestra cuenta IBKR opera actualmente activos 1x Spot y T-Bills (SGOV); los sleeves apalancados/inversos (SNXX/SNDQ) se documentan exclusivamente como investigación empírica OHLC.'
-                : 'Volatility-gated quantitative architecture governed by CBOE VIX regimes and a permanent T-Bill profit ratchet. Strict DDQ disclosure: our live IBKR LLC account currently trades 1x Spot equities and US T-Bills (SGOV); leveraged/inverse ETPs (SNXX/SNDQ) are documented strictly as empirical OHLC research.'}
+                ? 'Showcase en vivo del bot sistemático: compuerta CBOE VIX, veto macro simétrico 48h, router Bayesiano W=25 (+66.80% en 147d OOS, Sharpe 2.30 [SIMULATED: Walk-Forward OHLC]) y ledger pre-cierre sellado con SHA-256 (73/73 pytest [VALIDATED]). Cero IDs privados o saldos expuestos.'
+                : 'Live systematic bot showcase: CBOE VIX regime gate, 48h symmetric policy veto, W=25 Bayesian router (+66.80% 147d OOS, 2.30 Sharpe [SIMULATED: Walk-Forward OHLC]), and SHA-256 pre-close audit ledger (73/73 pytest [VALIDATED]). Zero private account IDs or balances disclosed.'}
             </p>
             <div className="cta-row">
               <button
                 type="button"
                 className="btn btn-gold"
-                onClick={() => onOpenOrder({ product: 'Eureka Sovereign™ (LLC) · Institutional DDQ & IBKR Tear-Sheet' })}
+                onClick={() => onOpenOrder({ product: 'Eureka Sovereign™ (LLC) · Institutional DDQ & Shadow Ledger Audit' })}
               >
-                {es ? 'Solicitar DDQ & Tear-Sheet IBKR' : 'Request DDQ & IBKR Tear-Sheet'}
+                {es ? 'Solicitar DDQ & Auditoría de Ledger' : 'Request DDQ & Ledger Audit'}
               </button>
             </div>
           </div>
@@ -636,12 +616,18 @@ export function EurekaQuantPage({ lang, onOpenOrder }) {
               <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>{es ? r.ruleEs : r.ruleEn}</div>
             </div>
             <div className="kpi-stack">
-              <div className="kpi-box"><div className="kpi-val" style={{ fontSize: '0.88rem', color: 'var(--emerald)' }}>{r.ibkrLive}</div><div className="kpi-lbl">Live IBKR LLC Scope (1x)</div></div>
-              <div className="kpi-box"><div className="kpi-val" style={{ fontSize: '0.84rem', color: 'var(--gold-bright)' }}>{r.research}</div><div className="kpi-lbl">OHLC Research Sleeve</div></div>
+              <div className="kpi-box"><div className="kpi-val" style={{ fontSize: '0.88rem', color: 'var(--emerald)' }}>{r.ibkrLive}</div><div className="kpi-lbl">Live IBKR LLC Scope (1x) [VALIDATED]</div></div>
+              <div className="kpi-box"><div className="kpi-val" style={{ fontSize: '0.84rem', color: 'var(--gold-bright)' }}>{r.research}</div><div className="kpi-lbl">OHLC Research Sleeve [SIMULATED]</div></div>
             </div>
           </div>
         </div>
       </section>
+
+      <ProductArchitectureExplorer
+        lang={lang}
+        initialCategoryId="eureka-quant-bot"
+        onOpenOrder={onOpenOrder}
+      />
 
       <EurekaMechanicsChart lang={lang} />
 
@@ -700,7 +686,7 @@ export function EurekaQuantPage({ lang, onOpenOrder }) {
 }
 
 /* ==========================================================================
-   5. GRANAS O2-EMITTING MATERIALS & PRIME POWER (#/granas-materials)
+   5. GRANAS CELL (50-BAR e-NRR) & PG-MoSA-BC BACK CONTACT (#/granas-materials)
    ========================================================================== */
 export function GranasMaterialsPage({ lang, onOpenOrder }) {
   const es = lang === 'es';
@@ -709,62 +695,42 @@ export function GranasMaterialsPage({ lang, onOpenOrder }) {
       <section className="hero-panel">
         <div className="eyebrow">
           <Layers size={14} aria-hidden="true" />
-          SBU 2 &amp; SBU 3 · Photoelectrochemical Materials &amp; Clean Molecules
+          SBU 2 &amp; SBU 3 · Electrochemical NRR (2026-PG-NRR-04) &amp; Single-Atom Catalysis
         </div>
-        <h1 className="hero-title">
-          {es ? 'Granas Sovereign™ (Panel Emisor de O₂) & PRIME Power (H₂ / NH₃)' : 'Granas Sovereign™ (O₂-Emitting Panel) & PRIME Power (H₂ / NH₃)'}
+        <h1 className="hero-title" tabIndex={-1}>
+          {es
+            ? 'Celda Granas (e-NRR 50-bar) & Contacto Posterior PG-MoSA-BC'
+            : 'Granas Cell (50-bar e-NRR) & PG-MoSA-BC Back Contact'}
         </h1>
         <p className="hero-sub">
           {es
-            ? 'Optimización bayesiana de lazo cerrado (SIBO GP · Matérn 5/2) para encapsulación solar WVTR/PIB, arquitecturas tándem Perovskita/Silicio acopladas a evolución fotoelectroquímica de oxígeno (OER) y síntesis flexible de amoníaco verde.'
-            : 'Closed-loop Bayesian optimization (SIBO GP · Matérn 5/2) for ultra-low WVTR/PIB solar encapsulation, Perovskite/Silicon tandems coupled to photoelectrochemical oxygen evolution (OER), and flexible green ammonia synthesis.'}
+            ? 'Síntesis electroquímica continua de NH₃ (FE 58.4% a −0.4 V vs. RHE [SIMULATED: DFT+MK]). Verdad electroquímica: el H₂ es suprimido por diseño (ΔG_H* = +0.45 eV [SIMULATED: DFT]; 0 filas GC húmedas registradas aún [TARGET]) y el O₂ anódico es estrictamente condicional a un ánodo acuoso oxidante de agua [TARGET].'
+            : 'Continuous electrochemical NH₃ synthesis (58.4% FE at −0.4 V vs. RHE [SIMULATED: DFT+MK]). Electrochemical governance: H₂ is suppressed by design (ΔG_H* = +0.45 eV [SIMULATED: DFT]; 0 wet-lab H₂ GC rows logged yet [TARGET]), and anodic O₂ is strictly conditional on an aqueous water-oxidation anode [TARGET].'}
         </p>
         <div className="cta-row">
           <button
             type="button"
             className="btn btn-gold"
-            onClick={() => onOpenOrder({ product: 'Granas Sovereign™ O₂ Panel / PRIME Power H₂ · R&D & IP Licensing' })}
+            onClick={() => onOpenOrder({ product: 'Granas Cell (e-NRR) / PG-MoSA-BC Back Contact · NDA Technical Dossier' })}
           >
-            {es ? 'Solicitar Dossier Técnico R&D / IP' : 'Request R&D / IP Technical Dossier'}
+            {es ? 'Solicitar Dossier Técnico Bajo NDA' : 'Request NDA Technical Dossier'}
           </button>
         </div>
       </section>
 
-      <GranasOxygenPanelCanvas lang={lang} />
+      <ProductArchitectureExplorer
+        lang={lang}
+        initialCategoryId="granas-cell"
+        onOpenOrder={onOpenOrder}
+      />
 
-      <div className="card-grid-2" style={{ marginBlockStart: '1.5rem' }}>
-        <article className="sbu-card">
-          <div>
-            <div className="sbu-badge-row">
-              <span className="pill-gold">SBU 3 · PHOTOVOLTAICS &amp; OER</span>
-              <span className="mono">28.98% BASE · 47.2% CEILING</span>
-            </div>
-            <h3>Granas Sovereign™ (SIBO GP · Matérn 5/2)</h3>
-            <p style={{ marginBlockEnd: '1rem' }}>
-              {es
-                ? 'Modelado acoplado de difusión lateral de humedad en anillos PIB (Arrhenius 20–90 °C) y diseño fotoelectroquímico de superficies catalíticas emisoras de O₂ (2H₂O → O₂↑ + 4H⁺ + 4e⁻).'
-                : 'Coupled 1D lateral moisture diffusion modeling in PIB edge seals (Arrhenius 20–90 °C) and photoelectrochemical design of anodic O₂-evolving catalytic interfaces (2H₂O → O₂↑ + 4H⁺ + 4e⁻).'}
-            </p>
-            <figure className="media-frame"><img src="/granas_asset.png" alt="Granas Tandem Architecture" loading="lazy" /></figure>
-          </div>
-        </article>
-
-        <article className="sbu-card">
-          <div>
-            <div className="sbu-badge-row">
-              <span className="pill-emerald">SBU 2 · GREEN MOLECULES</span>
-              <span className="mono">PEM + HABER-BOSCH</span>
-            </div>
-            <h3>PRIME Power™ (H₂ / NH₃)</h3>
-            <p style={{ marginBlockEnd: '1rem' }}>
-              {es
-                ? 'Despacho industrial acoplado que arbitra volatilidad horaria de precios nodales PML para operar electrólisis PEM y síntesis flexible de amoníaco verde.'
-                : 'Coupled industrial dispatch arbitraging hourly nodal LMP spreads to drive PEM electrolysis and flexible Haber-Bosch ammonia synthesis.'}
-            </p>
-            <figure className="media-frame"><img src="/h2_nh3_circuit_perfect.png" alt="PRIME Power H2 NH3 Synthesis Circuit" loading="lazy" /></figure>
-          </div>
-        </article>
+      <div className="sec-head">
+        <div>
+          <div className="eyebrow">{es ? 'Simulador Paramétrico de Encapsulación & Ánodo Condicional' : 'Parametric Encapsulation & Conditional Anode Simulator'}</div>
+          <h2>{es ? 'Modelo PIB / Arrhenius + Semicelda OER Condicional' : 'PIB / Arrhenius Surrogate + Conditional OER Half-Cell'}</h2>
+        </div>
       </div>
+      <GranasOxygenPanelCanvas lang={lang} />
     </div>
   );
 }
@@ -775,8 +741,16 @@ export function GranasMaterialsPage({ lang, onOpenOrder }) {
 export function SovereignStudioPage({ lang, onOpenOrder }) {
   const es = lang === 'es';
   const works = [
-    { src: '/gallery/syren.jpg', title: 'SYREN × PYRAMIDS · SBU 9' },
-    { src: '/gallery/midnight.jpg', title: 'MIDNIGHT STAR BOY · SBU 9' },
+    {
+      src: '/gallery/syren.jpg',
+      title: 'SYREN × PYRAMIDS · SBU 9',
+      caption: 'Original Studio Artwork by Diego Córdoba · SBU 9 Archive · Dated 2026-10',
+    },
+    {
+      src: '/gallery/midnight.jpg',
+      title: 'MIDNIGHT STAR BOY · SBU 9',
+      caption: 'Original Studio Artwork by Diego Córdoba · SBU 9 Archive · Dated 2026-10',
+    },
   ];
 
   return (
@@ -828,7 +802,7 @@ export function SovereignStudioPage({ lang, onOpenOrder }) {
         {works.map((w) => (
           <figure key={w.title} className="gallery-tile">
             <img src={w.src} alt={w.title} loading="lazy" />
-            <figcaption>{w.title}</figcaption>
+            <figcaption>{w.title} — {w.caption}</figcaption>
           </figure>
         ))}
       </div>

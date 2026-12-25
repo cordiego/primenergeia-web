@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import ShowroomHeader from './components/ShowroomHeader';
 import OrderDialog from './components/OrderDialog';
 import {
@@ -40,7 +40,24 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-  }, [lang]);
+    const titlesEs = {
+      home: 'Arquitectura de Productos (Granas · VZA-400 · PG-MoSA-BC · Eureka) | PRIMEnergeia LLC',
+      'fiscal-sat': 'PRIME-FiscalSAT™ Auditoría Determinística CFDI 4.0 | PRIMEnergeia LLC',
+      'energy-grid': 'VZA-400 Edge Node & Control Óptimo HJB | PRIMEnergeia LLC',
+      'eureka-quant': 'Eureka Sovereign™ Motor Cuantitativo & Consola en Vivo | PRIMEnergeia LLC',
+      'granas-materials': 'Celda Granas (e-NRR 50-bar) & PG-MoSA-BC Back Contact | PRIMEnergeia LLC',
+      'sovereign-studio': 'Escrutinio Institucional DDQ & Sovereign Studio | PRIMEnergeia LLC',
+    };
+    const titlesEn = {
+      home: 'Product Architecture (Granas · VZA-400 · PG-MoSA-BC · Eureka) | PRIMEnergeia LLC',
+      'fiscal-sat': 'PRIME-FiscalSAT™ Deterministic CFDI 4.0 Audit | PRIMEnergeia LLC',
+      'energy-grid': 'VZA-400 Edge Node & Continuous HJB Control | PRIMEnergeia LLC',
+      'eureka-quant': 'Eureka Sovereign™ Quant SBU & Live Bot Console | PRIMEnergeia LLC',
+      'granas-materials': 'Granas Cell (50-bar e-NRR) & PG-MoSA-BC Back Contact | PRIMEnergeia LLC',
+      'sovereign-studio': 'Institutional DDQ & Sovereign Studio | PRIMEnergeia LLC',
+    };
+    document.title = (lang === 'es' ? titlesEs : titlesEn)[activeRoute] || titlesEs.home;
+  }, [lang, activeRoute]);
 
   const es = lang === 'es';
 
@@ -76,12 +93,12 @@ export default function App() {
           </div>
 
           <div className="footer-col">
-            <h4>{es ? 'Mecánicas & Showrooms' : 'Live Showrooms'}</h4>
+            <h4>{es ? 'Arquitectura & Showrooms' : 'Product Architecture'}</h4>
             <ul>
-              <li><a href="#/fiscal-sat">PRIME-FiscalSAT™ (Live Audit)</a></li>
-              <li><a href="#/energy-grid">PRIME-Swarm™ HJB (&lt;100 µs)</a></li>
-              <li><a href="#/eureka-quant">Eureka Sovereign™ (IBKR 1x)</a></li>
-              <li><a href="#/granas-materials">Granas O₂ Panel &amp; PRIME Power</a></li>
+              <li><a href="#/granas-materials">Granas Cell (e-NRR) &amp; PG-MoSA-BC</a></li>
+              <li><a href="#/energy-grid">VZA-400 Edge Node (HJB &lt;100 µs [SIMULATED])</a></li>
+              <li><a href="#/eureka-quant">Eureka Sovereign™ (Quant SBU Showcase)</a></li>
+              <li><a href="#/fiscal-sat">PRIME-FiscalSAT™ (CFDI 4.0 Engine)</a></li>
               <li><a href="#/sovereign-studio">Institutional DDQ &amp; Studio</a></li>
             </ul>
           </div>

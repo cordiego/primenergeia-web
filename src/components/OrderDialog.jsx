@@ -5,11 +5,11 @@ const PRODUCT_OPTIONS = [
   'PRIME-FiscalSAT™ · Piloto de Validación 24h ($0 USD)',
   'PRIME-FiscalSAT™ · Sprint Cierre Fiscal 2026 ($650 USD / $12,000 MXN)',
   'PRIME-FiscalSAT™ · Despacho Pro 15 RFCs ($1,350 USD / $25,000 MXN)',
-  'PRIME-Swarm™ · Control Óptimo HJB BESS ($2,500 USD / Sprint)',
+  'VZA-400 Edge Node / PRIME-Swarm™ · Control Óptimo HJB ($2,500 USD / Sprint)',
   'PRIME-CodigoRed™ · Diagnóstico CRE RES/550/2021 ($850 USD / $15k MXN)',
   'PRIME-PPAGuard™ / PRIME-CierreSolar™ · Licencia Comercial',
-  'Eureka Sovereign™ (LLC) · Institutional DDQ & IBKR Tear-Sheet',
-  'Granas Sovereign™ O₂ Panel / PRIME Power H₂ · R&D & IP Licensing',
+  'Eureka Sovereign™ (LLC) · Institutional DDQ & Shadow Ledger Audit',
+  'Granas Cell (e-NRR) / PG-MoSA-BC Back Contact · NDA Technical Dossier',
 ];
 
 export default function OrderDialog({ orderContext, onClose, lang }) {

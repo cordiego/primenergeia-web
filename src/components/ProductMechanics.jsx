@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Play, RotateCcw, Zap, Download, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import {
   AreaChart,
@@ -212,20 +212,19 @@ export function GranasOxygenPanelCanvas({ lang }) {
         ctx.stroke();
       }
 
-      // Crisp technical callouts on canvas
       ctx.font = '600 10px "JetBrains Mono", monospace';
       ctx.fillStyle = 'rgba(200, 164, 93, 0.9)';
-      ctx.fillText('hν PHOTON FLUX → PEROVSKITE/Si TANDEM', 22, 26);
+      ctx.fillText('hν PHOTON FLUX → PEROVSKITE/Si + CONDITIONAL OER ANODE [SIMULATED]', 22, 26);
       ctx.fillStyle = 'rgba(52, 211, 153, 0.95)';
-      ctx.fillText(`O₂ EVOLUTION: 2H₂O → O₂↑ + 4H⁺ + 4e⁻  (${o2Rate} mmol/m²·s)`, 22, 44);
+      ctx.fillText(`CONDITIONAL ANODIC O₂ (ONLY IF H₂O OXIDATION ANODE): ${o2Rate} mmol/m²·s [SIMULATED]`, 22, 44);
       ctx.fillStyle = pibSeal ? 'rgba(200, 164, 93, 0.9)' : 'rgba(248, 113, 113, 0.95)';
       ctx.fillText(
-        pibSeal ? 'PIB EDGE ENCAPSULATION: SEALED (WVTR 1.2e-5)' : 'PIB BARRIER: UNSEALED (MOISTURE INGRESS)',
+        pibSeal ? 'PIB EDGE ENCAPSULATION: SEALED (WVTR 1.2e-5 [SIMULATED])' : 'PIB BARRIER: UNSEALED (MOISTURE INGRESS [SIMULATED])',
         22,
         H - 18
       );
       ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
-      ctx.fillText(`PCE ${pce}% · ${irradiance} W/m² · ${tempC}°C`, W - 225, H - 18);
+      ctx.fillText(`PCE ${pce}% [SIMULATED] · ${irradiance} W/m² · ${tempC}°C`, W - 285, H - 18);
 
       if (!reduced) {
         rafId = requestAnimationFrame(drawFrame);
@@ -237,16 +236,20 @@ export function GranasOxygenPanelCanvas({ lang }) {
   }, [irradiance, tempC, pibSeal, pce, o2Rate]);
 
   return (
-    <div className="sim-box">
+    <figure className="sim-box">
       <div className="eyebrow" style={{ justifyContent: 'space-between', inlineSize: '100%' }}>
-        <span>{es ? 'Mecánica Física en Vivo · Panel Granas Emisor de O₂' : 'Live Physics Mechanics · Granas O₂-Evolving Panel'}</span>
-        <span className="pill-emerald">60 FPS · PHOTOELECTROCHEMICAL R&amp;D</span>
+        <span>
+          {es
+            ? 'Modelo Físico Paramétrico · Acoplamiento Tándem + Ánodo OER Condicional'
+            : 'Parametric Physics Model · Tandem + Conditional Aqueous OER Anode'}
+        </span>
+        <span className="pill-gold">[SIMULATED: 1D Arrhenius + Faraday]</span>
       </div>
 
       <div className="media-frame" style={{ marginBlockEnd: '1rem' }}>
         <canvas
           ref={canvasRef}
-          aria-label="Interactive Granas Perovskite-Silicon Photoelectrochemical O2-Emitting Panel Simulation"
+          aria-label="Parametric simulation of Perovskite-Silicon encapsulation and conditional anodic water-oxidation oxygen evolution"
           style={{ width: '100%', height: 'auto', display: 'block' }}
         />
       </div>
@@ -255,14 +258,14 @@ export function GranasOxygenPanelCanvas({ lang }) {
         <div>
           <div className="slider-top">
             <label htmlFor="granas-irr">{es ? 'Irradiancia Solar (hν)' : 'Solar Irradiance (hν)'}</label>
-            <strong>{irradiance} W/m²</strong>
+            <strong>{irradiance} W/m² [SIMULATED]</strong>
           </div>
           <input id="granas-irr" type="range" min={200} max={1200} step={50} value={irradiance} onChange={(e) => setIrradiance(Number(e.target.value))} />
         </div>
         <div>
           <div className="slider-top">
             <label htmlFor="granas-temp">{es ? 'Temperatura Celda (Arrhenius)' : 'Cell Temperature (Arrhenius)'}</label>
-            <strong>{tempC} °C</strong>
+            <strong>{tempC} °C [SIMULATED]</strong>
           </div>
           <input id="granas-temp" type="range" min={20} max={85} step={1} value={tempC} onChange={(e) => setTempC(Number(e.target.value))} />
         </div>
@@ -278,10 +281,18 @@ export function GranasOxygenPanelCanvas({ lang }) {
           </button>
         </div>
         <div className="mono" style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
-          O₂: <strong style={{ color: 'var(--emerald)' }}>{o2Rate} mmol/m²·s</strong> · WVTR: <strong style={{ color: 'var(--gold-bright)' }}>{wvtr}</strong>
+          O₂ ({es ? 'Condicional OER' : 'Conditional OER'}): <strong style={{ color: 'var(--emerald)' }}>{o2Rate} mmol/m²·s [SIMULATED]</strong> · WVTR: <strong style={{ color: 'var(--gold-bright)' }}>{wvtr} [SIMULATED]</strong>
         </div>
       </div>
-    </div>
+      <figcaption className="cutaway-caption" style={{ marginBlockStart: '0.85rem' }}>
+        <span>
+          {es
+            ? 'Fuente: Modelo numérico 1D PIB/Arrhenius + semicelda anódica condicional (2H₂O → O₂ + 4H⁺ + 4e⁻ solo si el ánodo oxida agua; H₂ suprimido en cátodo PG-MoSA-BC).'
+            : 'Source: 1D PIB/Arrhenius numerical surrogate + conditional anodic OER half-cell (2H₂O → O₂ + 4H⁺ + 4e⁻ strictly conditional on aqueous water-oxidation anode; H₂ suppressed at PG-MoSA-BC cathode).'}
+        </span>
+        <span className="mono">PRIMEnergeia Canvas · 2026-12-25</span>
+      </figcaption>
+    </figure>
   );
 }
 

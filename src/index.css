@@ -753,6 +753,7 @@ table.inst-table tbody tr:hover th {
   table.inst-table td:nth-child(4)::before { content: var(--label-4) ": "; }
   table.inst-table td:nth-child(5)::before { content: var(--label-5) ": "; }
   table.inst-table td:nth-child(6)::before { content: var(--label-6) ": "; }
+  table.inst-table td:nth-child(7)::before { content: var(--label-7) ": "; }
 }
 
 /* ── Native Commercial Order Dialog (modern-web-guidance: dialog + validate-input-after-interaction) ── */
@@ -1030,5 +1031,562 @@ dialog.order-dialog::backdrop {
 @media (forced-colors: active) {
   .site-menu a[aria-current="page"] {
     border-block-end: 3px solid Highlight;
+  }
+}
+
+/* ==========================================================================
+   Skip Link & 3-Level Clickable Product Architecture Explorer
+   (modern-web-guidance: dialog, light-dismiss-a-dialog, responsive-table,
+   scoped-component-transitions, accessibility)
+   ========================================================================== */
+.skip-link:is(:focus, :focus-within, :active) {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--gold-bright);
+  color: #06090f;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ── Tier Evidence Pills ── */
+.tier-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+
+.tier-method {
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.tier-validated {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.tier-simulated {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+}
+
+.tier-target {
+  background: rgba(200, 164, 93, 0.16);
+  color: var(--gold-bright);
+  border: 1px solid rgba(200, 164, 93, 0.45);
+}
+
+.tier-redacted {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+/* ── Explorer Container & Governance Legend ── */
+.arch-explorer-section {
+  margin-block: 1.5rem 2.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.arch-governance-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem 1.25rem;
+  padding-block-end: 1.15rem;
+  margin-block-end: 1.35rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.arch-gov-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold-bright);
+}
+
+.arch-gov-title h2 {
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.tier-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* Scoped component transitions container */
+.arch-scope-container {
+  view-transition-scope: all;
+}
+
+/* ── LEVEL 1: 4 Category Tiles with Hover & Keyboard-Focus Reveal ── */
+ul.arch-tiles-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.arch-tile-item {
+  view-transition-name: match-element;
+  display: flex;
+}
+
+.arch-lvl1-tile {
+  inline-size: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.arch-lvl1-tile:is(:hover, :focus-within),
+.arch-lvl1-tile.is-active {
+  border-color: var(--gold);
+  background: var(--bg-card-hover);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.arch-tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+}
+
+.arch-index {
+  color: var(--gold-bright);
+  font-weight: 800;
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(200, 164, 93, 0.3);
+}
+
+.arch-sbu {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-align: end;
+}
+
+.arch-lvl1-tile h3 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+/* Hover / focus reveal on fine-pointer desktops; always visible on active tile or touch devices */
+.arch-hover-reveal {
+  display: grid;
+  gap: 0.65rem;
+  opacity: 0.32;
+  filter: saturate(0.7);
+  transition: opacity 0.22s ease, filter 0.22s ease;
+}
+
+.arch-lvl1-tile:is(:hover, :focus-within, .is-active) .arch-hover-reveal {
+  opacity: 1;
+  filter: saturate(1);
+}
+
+@media (hover: none) {
+  .arch-hover-reveal {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.arch-hover-spec {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.65rem;
+}
+
+.arch-silhouette-figure {
+  background: #070b13;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.arch-silhouette-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  color: var(--gold);
+}
+
+.arch-silhouette-figure figcaption {
+  padding: 0.4rem 0.55rem;
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  border-block-start: 1px solid var(--border);
+  line-height: 1.35;
+}
+
+.arch-tile-cta .btn {
+  inline-size: 100%;
+}
+
+/* ── LEVEL 2: Interactive Engineering Cutaway Stage ── */
+.arch-lvl2-panel {
+  margin-block-start: 1.5rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--border-strong);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.arch-lvl2-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.arch-lvl2-header h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-block-end: 0.35rem;
+}
+
+.arch-lvl2-header p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-inline-size: 76ch;
+}
+
+.cutaway-stage {
+  background: #060a12;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.cutaway-viewport {
+  position: relative;
+  inline-size: 100%;
+}
+
+.cutaway-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-inline-size: 32px;
+  min-block-size: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-bright);
+  background: rgba(6, 9, 15, 0.92);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.hotspot-pin:is(:hover, :focus-visible),
+.hotspot-pin.is-selected {
+  background: var(--gold-bright);
+  color: #06090f;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.hotspot-label {
+  max-inline-size: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cutaway-caption {
+  padding: 0.7rem 1rem;
+  background: #090e19;
+  border-block-start: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.arch-hotspot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.arch-hotspot-bar-lbl {
+  font-size: 0.75rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-inline-end: 0.25rem;
+}
+
+.arch-io-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.arch-io-inputs {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.arch-io-kicker {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+/* ── Category 4: Live Eureka Pre-Close Bot Showcase ── */
+.bot-showcase-box {
+  background: #070b14;
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.bot-showcase-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.bot-showcase-head h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.bot-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+  align-items: center;
+}
+
+.bot-slider-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-block-end: 0.3rem;
+}
+
+.bot-slider-field strong {
+  color: var(--gold-bright);
+}
+
+.bot-toggle-field {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.bot-toggle-field input[type="checkbox"] {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--gold);
+}
+
+.bot-terminal-output {
+  background: #04070d;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--emerald);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.bot-terminal-output strong {
+  color: #6ee7b7;
+}
+
+/* ── LEVEL 3: Native Sub-Component Drilldown Modal (<dialog closedby="any">) ── */
+dialog.spec-drilldown-dialog {
+  margin: auto;
+  inline-size: min(95dvw, 880px);
+  max-block-size: 90dvh;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.88);
+}
+
+dialog.spec-drilldown-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* MANDATORY (modern-web-guidance: dialog): prevent scroll chaining onto underlying page */
+dialog.spec-drilldown-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.spec-drilldown-dialog::backdrop {
+  background: rgba(3, 5, 10, 0.82);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.lvl3-equation-box {
+  background: #060a12;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.1rem;
+  margin-block-end: 1.2rem;
+}
+
+.lvl3-eq-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-block-end: 0.45rem;
+}
+
+.lvl3-eq-code {
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  overflow-x: auto;
+  padding-block: 0.25rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lvl3-citation {
+  margin-block-start: 0.45rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.lvl3-log-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.75rem 0.95rem;
+  margin-block-end: 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(200, 164, 93, 0.1);
+  border: 1px solid rgba(200, 164, 93, 0.3);
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+
+.lvl3-footer-actions {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (max-width: 1120px) {
+  ul.arch-tiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  ul.arch-tiles-grid,
+  .bot-controls-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hotspot-label {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .hotspot-pin {
+    min-inline-size: 38px;
+    min-block-size: 38px;
+  }
+}
+
+/* MANDATORY (modern-web-guidance: scoped-component-transitions): respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

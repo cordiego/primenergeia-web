@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Menu, ArrowUpRight } from 'lucide-react';
 import { ROUTES } from '../data/catalog';
 
@@ -77,6 +77,10 @@ export default function ShowroomHeader({ activeRoute, lang, setLang, onOpenOrder
 
   return (
     <>
+      <a href="#main-content" className="skip-link visually-hidden">
+        {lang === 'es' ? 'Saltar al contenido principal' : 'Skip to main content'}
+      </a>
+
       <div className="inst-strip">
         <div className="inst-strip-inner">
           <div className="strip-metrics">
@@ -84,9 +88,9 @@ export default function ShowroomHeader({ activeRoute, lang, setLang, onOpenOrder
               <span className="strip-dot" aria-hidden="true" />
               PRIMEnergeia LLC (Wyoming, USA) · Mercury Corporate Treasury
             </span>
-            <span>IBKR Institutional Custody (1x Spot &amp; T-Bills)</span>
-            <span>HJB FOC &lt;100 µs</span>
-            <span>ZERO-CLOUD PYTHON</span>
+            <span>IBKR Custody (1x Spot &amp; SGOV) [VALIDATED]</span>
+            <span>HJB FOC &lt;100 µs [SIMULATED]</span>
+            <span>CONFIDENTIAL GATE: ACTIVE</span>
           </div>
           <div>
             <a href="mailto:diego@primenergeia.com" style={{ color: 'var(--gold-bright)', textDecoration: 'none' }}>
